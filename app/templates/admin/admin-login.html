@@ -16,11 +16,14 @@
         <p class="fs-18 text-secondary-ink mb-0">Sign in for admin access</p>
       </header>
 
-      <!-- Front-end only: wire the action up to your server-side authentication. -->
-      <form class="panel px-4 px-sm-5 pt-4 pb-4" action="admin-scenarios.html" method="get">
+      <form class="panel px-4 px-sm-5 pt-4 pb-4" action="{{ url_for('admin.login') }}" method="post">
+        {{ form.hidden_tag() }}
+        {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+        {% endif %}
         <div class="mb-3 pt-2">
           <label for="username" class="form-label form-label-strong">Username</label>
-          <input type="text" class="form-control form-control-tall login-input" id="username" name="username" placeholder="Enter Username" autocomplete="username" required>
+          <input type="text" class="form-control form-control-tall login-input" id="username" name="username" placeholder="Enter Username" autocomplete="username" maxlength="64" value="{{ form.username.data or '' }}" required>
         </div>
         <div class="mb-4">
           <label for="password" class="form-label form-label-strong">Password</label>

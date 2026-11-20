@@ -3,6 +3,7 @@ from flask_wtf import CSRFProtect
 
 csrf = CSRFProtect()
 login_manager = LoginManager()
+login_manager.login_view = "admin.login"
 
 
 @login_manager.user_loader
