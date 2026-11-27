@@ -34,9 +34,15 @@ class AnswerOption(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     scenario_id: Mapped[int] = mapped_column(ForeignKey("scenarios.id", ondelete="CASCADE"))
-    position: Mapped[int]                    # 0, 1, 2  →  A, B, C
     text: Mapped[str] = mapped_column(Text)
     score: Mapped[int]
     feedback: Mapped[str] = mapped_column(Text)
 
     scenario: Mapped["Scenario"] = relationship(back_populates="options")
+
+
+class Team(Base):
+    __tablename__ = "teams"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True)
