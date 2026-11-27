@@ -1,6 +1,6 @@
 from flask_login import UserMixin
-from sqlalchemy import String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import *
+from sqlalchemy.orm import *
 
 from app.db import Base
 
@@ -11,3 +11,32 @@ class AdminUser(UserMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(64), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255))
+
+class Scenario(Base):
+    __table__ = "scenarios"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    question: Mapped[str] = mapped_column(Text)
+    context: Mapped[str] = mapped_column(Text, defaul="")
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    options: Mapped[list["AnswerOption"]] = Relationship(
+        back_populates="scenario",
+        cascade="all, delete-orphan",
+        order_by="AnswerOption.id",
+    )
+
+class AnswerOption(Base):
+    __tablename__ = "answer_options"
+    __talbe_args__ = (
+        CheckConstraint("score IN (0, 1, 3)", name="ck_option_score"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    scenario_id: Mapped[int] = mapped_column(ForeignKey("scenarios.id", ondelete="CASCADE"))
+    position: Mapped[int]                    # 0, 1, 2  →  A, B, C
+    text: Mapped[str] = mapped_column(Text)
+    score: Mapped[int]
+    feedback: Mapped[str] = mapped_column(Text)
+
+    scenario: Mapped["Scenario"] = relationship(back_populates="options")
