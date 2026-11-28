@@ -46,3 +46,24 @@ class Team(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(Text, unique=True)
+
+
+class QuizAttempts(Base):
+    __tablename__ = "quiz_attempts" # may want other types of attempts like login attempts
+    __table_args__ = ( CheckConstraint("score BETWEEN 0 and 30", name="ck_attempt_score"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    participant_id: Mapped[str] = mapped_column(String(64), index=True)
+    team_id: Mapped[int | None] = mapped_column(ForeignKey("teams.id"))
+    score: Mapped[int]
+    date_completed: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+
+    answers: Mapped[list["AnswerAttempts"]] = relationship(cascade="all, delete-orphan")
+
+
+class AnswerAttempts(Base):
+    __tablename__ = "answer_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    attempt_id: Mapped[int] = mapped_column(ForeignKey("quiz_attempts.id", ondelete="CASCADE"))
+    answer_option_id: Mapped[int] = mapped_column(ForeignKey("answer_options.id"))
