@@ -1,7 +1,7 @@
 from flask_login import UserMixin
-from sqlalchemy import *
-from sqlalchemy.orm import *
-
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from datetime import datetime
 from app.db import Base
 
 
@@ -13,14 +13,14 @@ class AdminUser(UserMixin, Base):
     password_hash: Mapped[str] = mapped_column(String(255))
 
 class Scenario(Base):
-    __table__ = "scenarios"
+    __tablename__ = "scenarios"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     question: Mapped[str] = mapped_column(Text)
-    context: Mapped[str] = mapped_column(Text, defaul="")
+    context: Mapped[str] = mapped_column(Text, default="")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    options: Mapped[list["AnswerOption"]] = Relationship(
+    options: Mapped[list["AnswerOption"]] = relationship(
         back_populates="scenario",
         cascade="all, delete-orphan",
         order_by="AnswerOption.id",
@@ -28,7 +28,7 @@ class Scenario(Base):
 
 class AnswerOption(Base):
     __tablename__ = "answer_options"
-    __talbe_args__ = (
+    __table_args__ = (
         CheckConstraint("score IN (0, 1, 3)", name="ck_option_score"),
     )
 
@@ -50,13 +50,15 @@ class Team(Base):
 
 class QuizAttempts(Base):
     __tablename__ = "quiz_attempts" # may want other types of attempts like login attempts
-    __table_args__ = ( CheckConstraint("score BETWEEN 0 and 30", name="ck_attempt_score"))
+    __table_args__ = ( 
+            CheckConstraint("score BETWEEN 0 and 30", name="ck_attempt_score"),
+        )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     participant_id: Mapped[str] = mapped_column(String(64), index=True)
     team_id: Mapped[int | None] = mapped_column(ForeignKey("teams.id"))
     score: Mapped[int]
-    date_completed: Mapped[DateTime] = mapped_column(DateTime, server_default=func.now())
+    date_completed: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     answers: Mapped[list["AnswerAttempts"]] = relationship(cascade="all, delete-orphan")
 
@@ -67,3 +69,5 @@ class AnswerAttempts(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     attempt_id: Mapped[int] = mapped_column(ForeignKey("quiz_attempts.id", ondelete="CASCADE"))
     answer_option_id: Mapped[int] = mapped_column(ForeignKey("answer_options.id"))
+
+
