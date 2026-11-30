@@ -19,6 +19,14 @@ def client(app):
     return app.test_client()
 
 
+@pytest.fixture
+def seeded_client(app):
+    """A client whose database holds the 10 scenarios from quiz_questions.json."""
+    result = app.test_cli_runner().invoke(args=["init-db-data"])
+    assert result.exit_code == 0, result.output
+    return app.test_client()
+
+
 ADMIN_USERNAME = "admin"
 ADMIN_PASSWORD = "correct_password"
 

@@ -28,44 +28,54 @@ def test_api(client):
 
 #------------------- QUIZ TESTS -------------------#
 
-def test_quiz_api(client):
-    response = client.get("/api/quiz")
-    assert response.get_json() == {"status": "ok"}
+def test_quiz_api(seeded_client):
+    """Returns every active scenario with its options, but not the answers."""
+    response = seeded_client.get("/api/quiz")
     assert response.status_code == 200
+    scenarios = response.get_json()
+    assert len(scenarios) == 10
+    for scenario in scenarios:
+        assert set(scenario) == {"id", "question", "context", "options"}
+        assert len(scenario["options"]) == 3
+        for option in scenario["options"]:
+            assert set(option) == {"id", "text"}
+    assert b"score" not in response.data
+    assert b"feedback" not in response.data
 
 
-def test_quiz_api_test_content_type_is_json(client):
+def test_quiz_api_content_type_is_json(client):
     """The response declares itself as JSON so clients (e.g. fetch().json()) can parse it."""
     response = client.get("/api/quiz")
     assert response.mimetype == "application/json"
 
 
-def test_quiz_api_test_ignores_query_string(client):
+def test_quiz_api_ignores_query_string(seeded_client):
     """Unexpected query parameters do not change or break the response."""
-    response = client.get("/api/quiz?foo=bar&status=error")
+    plain = seeded_client.get("/api/quiz")
+    response = seeded_client.get("/api/quiz?foo=bar&status=error")
     assert response.status_code == 200
-    assert response.get_json() == {"status": "ok"}
+    assert response.get_json() == plain.get_json()
 
 
-def test_quiz_api_test_rejects_put(client):
+def test_quiz_api_rejects_put(client):
     """PUT is not allowed on this read-only endpoint."""
     response = client.put("/api/quiz")
     assert response.status_code == 405
 
 
-def test_quiz_api_test_rejects_patch(client):
+def test_quiz_api_rejects_patch(client):
     """PATCH is not allowed on this read-only endpoint."""
     response = client.patch("/api/quiz")
     assert response.status_code == 405
 
 
-def test_quiz_api_test_rejects_delete(client):
+def test_quiz_api_rejects_delete(client):
     """DELETE is not allowed on this read-only endpoint."""
     response = client.delete("/api/quiz")
     assert response.status_code == 405
 
 
-def test_quiz_api_test_does_not_require_login(client):
+def test_quiz_api_does_not_require_login(client):
     """The endpoint is public: an anonymous client gets 200, not 401 or a redirect."""
     response = client.get("/api/quiz")
     assert response.status_code == 200
