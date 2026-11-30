@@ -24,3 +24,7 @@ def db_to_dict(Scenario):
             for c in Scenario.options
         ],
     }
+
+
+def get_by_id(id):
+    return session.get(Scenario, id)
