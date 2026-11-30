@@ -19,7 +19,7 @@ def reg_command(app):
             scenario = Scenario(
                 question=data["question"],
                 context=data.get("context", ""),
-                scenario_options=[AnswerOption(**o) for o in data["options"]]
+                options=[AnswerOption(**o) for o in data["options"]]
             )
             session.add(scenario)
 

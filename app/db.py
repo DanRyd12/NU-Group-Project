@@ -25,7 +25,7 @@ def init_db(app):
     db_session.configure(bind=engine)
     app.extensions["db_engine"] = engine
 
-    from db import models
+    from app import models
 
     Base.metadata.create_all(engine)
     
