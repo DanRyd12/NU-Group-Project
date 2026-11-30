@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, abort, request
-import app.repositories.scenarios as scens
+import app.services.scenarios as scens
+import app.repositories.scenarios as repo_scens
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
@@ -8,25 +9,25 @@ api = Blueprint("api", __name__, url_prefix="/api")
 def test():
     return jsonify(status="ok")
 
-@api.route("/quiz")
+@api.route("/quiz/test")
 def quiz():
     return jsonify(status="ok")
 
 @api.get("/quiz")
 def get_quiz():
-    scenarios = scens.list_scenarios()
+    scenarios = repo_scens.list_scenarios()
     return jsonify([scens.db_to_dict(s) for s in scenarios])
 
 @api.post("/quiz/answer")
 def post_quiz():
     data = request.get_json(silent=True) or {}
-    scen_id = data.get("id")
+    option_id = data.get("option_id")
 
-    if not isinstance(scen_id, int) or isinstance(scen_id, bool):
+    if not isinstance(option_id, int) or isinstance(option_id, bool):
         abort(400)
 
-    scenario = scens.get_by_id(scen_id)
-    if scenario is None or not scenario.is_published:
+    option = repo_scens.get_option_by_id(option_id)
+    if option is None or not option.scenario.is_active:
         abort(404)
 
-    return {"points": scenario.points, "comment": scenario.comment}
+    return {"score": option.score, "feedback": option.feedback}
