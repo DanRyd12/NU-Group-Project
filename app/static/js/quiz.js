@@ -1,5 +1,3 @@
-let api_ok = 200;
-
 let myElement = document.getElementById('test_button');
 myElement.addEventListener("click", function (e) {
   test();
@@ -11,13 +9,14 @@ async function test() {
     try {
         response = await fetch("/api/quiz");
 
-        if (response.status != api_ok) {
+        if (!response.ok) {
             document.getElementById('test_field').innerText = "Error" + " " + response.status;
         } else {
-            response = await response.json();
+            data = await response.json();
             document.getElementById('test_field').innerText = JSON.stringify(response);
         }
-    } catch {
-        document.getElementById('test_field').innerText = "Error";
+    } catch (err) {
+        console.error(err);
+        output.innerText = "Error";
     }
 }
