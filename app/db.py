@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, scoped_session, sessionmaker
-
+from db import models
 
 class Base(DeclarativeBase):
     pass
@@ -23,9 +23,9 @@ def init_db(app):
     db_session.configure(bind=engine)
     app.extensions["db_engine"] = engine
 
-    from app import models
     Base.metadata.create_all(engine)
-
+    
     @app.teardown_appcontext
     def remove_session(_exception=None):
         db_session.remove()
+

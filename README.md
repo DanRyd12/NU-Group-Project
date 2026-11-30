@@ -17,7 +17,7 @@ Then open http://127.0.0.1:5000. The SQLite database is created at `instance/app
 ## Tests and security checks
 
 ```bash
-pytest --cov=app
+pytest --cov=app        # May need to run 'unset PYTHONPATH' if an error occurs
 bandit -c pyproject.toml -r app
 ```
 
