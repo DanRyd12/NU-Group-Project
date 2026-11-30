@@ -3,6 +3,7 @@ myElement.addEventListener("click", function (e) {
   test();
 });
 
+let output_field = document.getElementById('test_field');
 
 async function test() {
     let response = 0;
@@ -10,13 +11,14 @@ async function test() {
         response = await fetch("/api/quiz");
 
         if (!response.ok) {
-            document.getElementById('test_field').innerText = "Error" + " " + response.status;
+            output_field.innerText = "Error" + " " + response.status;
         } else {
             data = await response.json();
-            document.getElementById('test_field').innerText = JSON.stringify(response);
+            output_field.innerText = JSON.stringify(response);
         }
     } catch (err) {
         console.error(err);
-        output.innerText = "Error";
+        output_field.innerText = "Error";
     }
 }
+
