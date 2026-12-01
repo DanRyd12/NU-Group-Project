@@ -5,6 +5,7 @@ from http import HTTPStatus as status
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
+# Session key for this user's {scenario_id: option_id} answers
 ANSWERS_KEY = "sens_completed" # Adding global so it's not a magic word or whatever it's called for strings (search magic numbers if you don't know why I'm doing this)
 
 #Same with error codes. use the HTTPStatus ones. Only thought of now that I did the answer key thing. If unsure which one to use either ask ai or search
