@@ -4,6 +4,8 @@ import app.repositories.scenarios as repo_scens
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
+quiz_count = 0
+scenarios_completed = {}
 
 @api.route("/test")
 def test():
@@ -29,5 +31,10 @@ def post_quiz():
     option = repo_scens.get_option_by_id(option_id)
     if option is None or not option.scenario.is_active:
         abort(404)
+
+    if (option.scenario_id in scenarios_completed.key):
+        return "Already completed this one"
+    else:
+        scenarios_completed[option.scenario_id] = option.id
 
     return {"score": option.score, "feedback": option.feedback}

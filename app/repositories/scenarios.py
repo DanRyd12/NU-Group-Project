@@ -10,6 +10,7 @@ def list_scenarios():
         .where(Scenario.is_active.is_(True))
         .options(selectinload(Scenario.options))
         .order_by(Scenario.id)
+        .limit(10)
     )
     return session.scalars(stmt).all()
 
