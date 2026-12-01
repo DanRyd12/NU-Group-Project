@@ -1,11 +1,8 @@
-from flask import Blueprint, jsonify, abort, request
+from flask import Blueprint, jsonify, abort, request, session
 import app.services.scenarios as scens
 import app.repositories.scenarios as repo_scens
-
 api = Blueprint("api", __name__, url_prefix="/api")
 
-quiz_count = 0
-scenarios_completed = {}
 
 @api.route("/test")
 def test():
@@ -32,9 +29,12 @@ def post_quiz():
     if option is None or not option.scenario.is_active:
         abort(404)
 
+    scenarios_completed = session.get("sens_completed", {})
+
     if (option.scenario_id in scenarios_completed):
         return {"error": "already answered"}, 409
     else:
         scenarios_completed[option.scenario_id] = option.id
+        session["sens_completed"] = scenarios_completed
 
     return {"score": option.score, "feedback": option.feedback}
