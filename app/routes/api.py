@@ -32,8 +32,8 @@ def post_quiz():
     if option is None or not option.scenario.is_active:
         abort(404)
 
-    if (option.scenario_id in scenarios_completed.key):
-        return "Already completed this one"
+    if (option.scenario_id in scenarios_completed):
+        return {"error": "already answered"}, 409
     else:
         scenarios_completed[option.scenario_id] = option.id
 
