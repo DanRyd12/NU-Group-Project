@@ -21,7 +21,7 @@ def quiz():
 @api.post("/quiz/reset")
 def reset_quiz():
     session.pop(ANSWERS_KEY, None)
-    return {"status": "restarted"}, status.is_success
+    return {"status": "restarted"}, status.OK
 
 @api.get("/quiz")
 def get_quiz():
