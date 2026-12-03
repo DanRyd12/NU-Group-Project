@@ -20,6 +20,6 @@ def get_by_id(id):
 def get_option_by_id(option_id):
     return session.get(AnswerOption, option_id)
 
-def get_options_by_ids(ids):
+def get_answers_by_ids(ids):
     stmt = select(AnswerOption).where(AnswerOption.id.in_(ids))
     return session.scalars(stmt).all()
