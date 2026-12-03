@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/project-style.css') }}">
 </head>
-<body class="app-body" data-page="home">
+<body class="app-body" data-page="{%- if request.path == '/' %}home{% elif request.path == '/leaderboard' %}leaderboard{% elif request.path == '/about' %}about{% elif request.path == '/quiz' %}quiz{% endif %}">
     {% block content %}{% endblock %}
     <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     {% block scripts %}{% endblock %}
