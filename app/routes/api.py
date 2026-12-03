@@ -3,7 +3,7 @@ from http import HTTPStatus as status
 
 import app.services.scenarios as scens
 import app.repositories.scenarios as repo_scens
-import app.services.anon_id as ser_id
+import app.routes.anon_id as ser_id
 import app.repositories.quiz_attempt as repo_qa
 from app.models import QuizAttempts, AnswerAttempts
 

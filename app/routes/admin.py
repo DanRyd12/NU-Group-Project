@@ -1,9 +1,9 @@
-from flask import Blueprint, redirect, render_template, url_for
-from flask_login import current_user, login_required, login_user
+from flask import Blueprint, redirect, render_template, url_for, session
+from flask_login import current_user, login_required, login_user, logout_user
 
 from app.forms.admin import LoginForm
 from app.services import auth
-
+from app.repositories.admin_users import get_by_username
 admin = Blueprint("admin", __name__, url_prefix="/admin")
 
 
@@ -22,6 +22,12 @@ def login():
         error = "Invalid username or password."
 
     return render_template("admin/admin-login.html", form=form, error=error)
+
+@admin.route("/logout", methods=["GET", "POST"])
+def logout():
+    logout_user()
+
+    return render_template("public/index.html")
 
 
 @admin.route("/")

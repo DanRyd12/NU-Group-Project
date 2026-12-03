@@ -1,4 +1,7 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, redirect, url_for
+
+import app.routes.anon_id as ser_id
+import app.repositories.quiz_attempt as repo_qa
 
 public = Blueprint("public", __name__)
 
@@ -19,3 +22,16 @@ def about():
 @public.route("/leaderboard")
 def leaderboard():
     return render_template("public/leaderboard.html")
+
+@public.route("/results")
+def results_page():
+    anon_id = ser_id.get_anon_id()
+
+    attempts = repo_qa.get_past_two_attempts(anon_id)
+    if not attempts:
+            return redirect(url_for("public.index")) 
+
+    if (len(attempts) == 1):
+        return render_template("public/results.html", new=attempts[0], old=None)
+    
+    return render_template("public/results.html", new=attempts[0], old=attempts[1])
