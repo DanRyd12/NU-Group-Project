@@ -29,7 +29,7 @@ def results_page():
 
     attempts = repo_qa.get_past_two_attempts(anon_id)
     if not attempts:
-            return redirect(url_for("public.index")) 
+        return redirect(url_for("public.index")) 
 
     if (len(attempts) == 1):
         return render_template("public/results.html", new=attempts[0], old=None)
