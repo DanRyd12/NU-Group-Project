@@ -1,8 +1,19 @@
-from flask import Blueprint, jsonify, abort, request, session
+from flask import Blueprint, jsonify, abort, request, session, request, current_app, make_response
+from http import HTTPStatus as status
+
 import app.services.scenarios as scens
 import app.repositories.scenarios as repo_scens
+import app.services.anon_id as ser_id
+import app.repositories.quiz_attempt as repo_qa
+from app.models import QuizAttempts, AnswerAttempts
 
 api = Blueprint("api", __name__, url_prefix="/api")
+
+# Session key for this user's {scenario_id: option_id} answers
+ANSWERS_KEY = "sens_completed" # Adding global so it's not a magic word or whatever it's called for strings (search magic numbers if you don't know why I'm doing this)
+COOKIE = "anon_id"
+YEAR = 60 * 60 * 24 * 365
+#Same with error codes. use the HTTPStatus ones. Only thought of now that I did the answer key thing. If unsure which one to use either ask ai or search
 
 
 @api.route("/test")
@@ -15,8 +26,8 @@ def quiz():
 
 @api.post("/quiz/reset")
 def reset_quiz():
-    session.pop["sens_completed", None]
-    return {"status": "restarted"}, 201
+    session.pop(ANSWERS_KEY, None)
+    return {"status": "restarted"}, status.OK
 
 @api.get("/quiz")
 def get_quiz():
@@ -31,19 +42,57 @@ def post_quiz():
     option_id = data.get("option_id")
 
     if not isinstance(option_id, int) or isinstance(option_id, bool):
-        abort(400)
+        abort(status.BAD_REQUEST)
 
     option = repo_scens.get_option_by_id(option_id)
     if option is None or not option.scenario.is_active:
-        abort(404)
+        abort(status.NOT_FOUND)
 
-    scenarios_completed = session.get("sens_completed", {})
+    scenarios_completed = session.get(ANSWERS_KEY, {})
     key = str(option.scenario_id)
 
     if (key in scenarios_completed):
-        return {"error": "already answered"}, 409
+        return {"error": "already answered"}, status.CONFLICT
     else:
         scenarios_completed[key] = option.id
-        session["sens_completed"] = scenarios_completed
+        session[ANSWERS_KEY] = scenarios_completed
 
     return {"score": option.score, "feedback": option.feedback}
+
+
+@api.post("/quiz/finish")
+def post_results():
+    user_answers = session.get(ANSWERS_KEY, {})
+
+    if len(user_answers) != len(repo_scens.list_scenarios()):
+        return {"error": "quiz not complete"}, status.BAD_REQUEST
+
+    results = repo_scens.get_answers_by_ids(list(user_answers.values()))
+
+    if len(results) != len(user_answers):
+        return {"error": "quiz changed, please restart"}, status.CONFLICT
+
+    total_score = sum(i.score for i in results)
+
+    anon_id = ser_id.get_anon_id()
+
+    response = make_response({"score": total_score})
+    response.set_cookie(
+        COOKIE, anon_id, 
+        max_age=YEAR, 
+        httponly=True, 
+        samesite="Lax", 
+        secure=current_app.config["SESSION_COOKIE_SECURE"]
+        )
+
+    QuizAttempt = QuizAttempts(
+        participant_id = anon_id,
+        score=total_score,
+        answers=[AnswerAttempts(answer_option_id=a.id) for a in results]        
+    )
+
+    repo_qa.add_attempt(QuizAttempt)
+
+    session.pop(ANSWERS_KEY, None)
+
+    return response
