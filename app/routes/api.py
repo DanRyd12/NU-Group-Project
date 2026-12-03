@@ -64,7 +64,13 @@ def post_quiz():
 def post_results():
     user_answers = session.get(ANSWERS_KEY, {})
 
+    if len(user_answers) != len(repo_scens.list_scenarios()):
+        return {"error": "quiz not complete"}, status.BAD_REQUEST
+
     results = repo_scens.get_answers_by_ids(list(user_answers.values()))
+
+    if len(results) != len(user_answers):
+        return {"error": "quiz changed, please restart"}, status.CONFLICT
 
     total_score = sum(i.score for i in results)
 
