@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import PasswordField, StringField, TextAreaField, FieldList, FormField, SelectField, Form
+from wtforms import PasswordField, StringField, TextAreaField, FieldList, FormField, SelectField, Form, BooleanField
 from wtforms.validators import DataRequired, Length, Optional
 
 
@@ -14,3 +14,5 @@ class ScenarioForm(FlaskForm):
     question = TextAreaField("Question", validators=[DataRequired(), Length(max=1000)])
     context = TextAreaField("Context", validators=[Optional(), Length(max=1000)])
     options = FieldList(FormField(OptionForm), min_entries=3, max_entries=3)
+    is_active = BooleanField("Scenario in use?", default=True)
+

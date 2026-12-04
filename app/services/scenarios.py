@@ -22,6 +22,7 @@ def create_scenario(scenario):
         question=scenario["question"].strip(),
         context=(scenario["context"] or "").strip(),
         options=[AnswerOption(**o) for o in scenario["options"]],
+        is_active=scenario["is_active"],
     )
     return scen_repo.add(scenario)
 
@@ -33,6 +34,7 @@ def edit_scenario(scenario, data):
 
     scenario.question = data["question"].strip()
     scenario.context = (data["context"] or "").strip()
+    scenario.is_active = data["is_active"]
 
     for option, new in zip(scenario.options, data["options"]):
         option.text = new["text"]

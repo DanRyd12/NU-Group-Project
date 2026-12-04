@@ -232,3 +232,112 @@ def test_seed_twice_does_not_duplicate(seeded_client, app):
     from app.models import Scenario
     with app.app_context():
         assert db_session.scalar(select(func.count()).select_from(Scenario)) == 10
+
+
+#------------------- ADMIN SCENARIO TESTS -------------------#
+
+def scenario_form(question="A question?", scores=(3, 1, 0), active=True):
+    """Form data the way a browser sends it. An unticked checkbox sends nothing."""
+    data = {"question": question, "context": ""}
+    if active:
+        data["is_active"] = "y"
+    for i, score in enumerate(scores):
+        data[f"options-{i}-text"] = f"Option {i}"
+        data[f"options-{i}-score"] = score
+        data[f"options-{i}-feedback"] = f"Feedback {i}"
+    return data
+
+
+def get_scenario(app, scenario_id):
+    """Load a scenario fresh from the database and return its values as a dict.
+    (Returning the object itself fails once the app context closes.)"""
+    from app.db import db_session
+    from app.repositories import scenarios as scen_repo
+    with app.app_context():
+        db_session.remove()
+        s = scen_repo.get_by_id(scenario_id)
+        return {
+            "question": s.question,
+            "is_active": s.is_active,
+            "option_ids": [o.id for o in s.options],
+            "scores": [o.score for o in s.options],
+        }
+
+
+def count_scenarios(app):
+    from app.db import db_session
+    from app.repositories import scenarios as scen_repo
+    with app.app_context():
+        db_session.remove()
+        return len(scen_repo.list_all_scenarios())
+
+
+@pytest.fixture
+def admin_client(seeded_client, admin_user):
+    """A seeded client that is already logged in as the admin."""
+    seeded_client.post("/admin/login", data={"username": ADMIN_USERNAME, "password": ADMIN_PASSWORD})
+    return seeded_client
+
+
+@pytest.mark.parametrize("method, url", [
+    ("get", "/admin/scenarios"),
+    ("get", "/admin/scenario/new"),
+    ("post", "/admin/scenario/new"),
+    ("get", "/admin/scenario/1/edit"),
+    ("post", "/admin/scenario/1/edit"),
+])
+def test_scenario_pages_require_login(seeded_client, method, url):
+    response = getattr(seeded_client, method)(url)
+    assert response.status_code == 302
+    assert response.headers["Location"].startswith("/admin/login")
+
+
+def test_scenario_list(admin_client):
+    assert admin_client.get("/admin/scenarios").status_code == 200
+
+
+def test_create_scenario(admin_client, app):
+    response = admin_client.post("/admin/scenario/new", data=scenario_form("New question?"))
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/admin/scenarios"
+    assert count_scenarios(app) == 11
+    assert get_scenario(app, 11)["question"] == "New question?"
+
+
+def test_create_scenario_bad_scores(admin_client, app):
+    response = admin_client.post("/admin/scenario/new", data=scenario_form(scores=(3, 3, 3)))
+    assert response.status_code == 200          # form shown again
+    assert count_scenarios(app) == 10           # nothing saved
+
+
+def test_create_scenario_unticked_is_inactive(admin_client, app):
+    admin_client.post("/admin/scenario/new", data=scenario_form(active=False))
+    assert get_scenario(app, 11)["is_active"] is False
+
+
+def test_edit_scenario(admin_client, app):
+    ids_before = get_scenario(app, 1)["option_ids"]
+    response = admin_client.post("/admin/scenario/1/edit", data=scenario_form("Edited?", scores=(0, 3, 1)))
+    assert response.status_code == 302
+
+    scenario = get_scenario(app, 1)
+    assert scenario["question"] == "Edited?"
+    assert scenario["scores"] == [0, 3, 1]
+    assert scenario["option_ids"] == ids_before     # edited in place, not replaced
+
+
+def test_edit_scenario_bad_scores(admin_client, app):
+    before = get_scenario(app, 1)["question"]
+    response = admin_client.post("/admin/scenario/1/edit", data=scenario_form("Should not save", scores=(1, 1, 1)))
+    assert response.status_code == 200
+    assert get_scenario(app, 1)["question"] == before
+
+
+def test_edit_missing_scenario(admin_client):
+    assert admin_client.get("/admin/scenario/9999/edit").status_code == 404
+
+
+def test_edit_untick_hides_from_quiz(admin_client):
+    admin_client.post("/admin/scenario/1/edit", data=scenario_form(active=False))
+    ids = [s["id"] for s in admin_client.get("/api/quiz").get_json()]
+    assert 1 not in ids
