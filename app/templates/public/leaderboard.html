@@ -4,39 +4,35 @@
 
 {% include "partials/navbar_public.html" %}
 
-  <main class="container py-5">
-    <div class="w-content-lg mx-auto">
-      <header class="text-center mt-lg-4 mb-5">
-        <h1 class="page-title mb-3">Team Leaderboard</h1>
-        <p class="fs-18 text-secondary-ink mb-0">Compare average scores across participating teams.</p>
-      </header>
-
-      <div class="table-responsive">
-        <table class="table row-table leaderboard-table mb-2">
-          <thead>
-            <tr>
-              <th scope="col overridecsp-width22pc" >Rank</th>
-              <th scope="col">Team</th>
-              <th scope="col overridecsp-width27pc" >Average Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td>Team Alpha</td><td>27.5/30</td></tr>
-            <tr><td>2</td><td>Team Beta</td><td>25.2/30</td></tr>
-            <tr><td>3</td><td>Team Gamma</td><td>22.8/30</td></tr>
-            <tr><td>4</td><td>Team Delta</td><td>19.6/30</td></tr>
-            <tr><td>5</td><td>Team Epsilon</td><td>16.4/30</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-center text-secondary-ink mb-0">Scores represent team averages. Individual results are not displayed.</p>
-
-      <div class="text-center mt-5 pt-4">
-        <a href="{{ url_for('public.index') }}" class="btn btn-primary btn-wide">Return Home</a>
-      </div>
+<main class="app-main" id="main">
+  <section class="w-content-800 mx-auto">
+    <div class="text-center mb-5">
+      <h1 class="page-title">Team Leaderboard</h1>
+      <p class="page-subtitle">Compare average scores across participating teams.</p>
     </div>
-  </main>
+    <div class="table-responsive">
+      <table class="list-table list-table-lg">
+        <caption class="visually-hidden">Team rankings by average score</caption>
+        <thead>
+          <tr><th scope="col" class="col-rank">Rank</th><th scope="col">Team</th><th scope="col" class="col-score">Average Score</th></tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr><td>1</td><td>Team Alpha</td><td>27.5/30</td></tr>
+          <tr><td>2</td><td>Team Beta</td><td>25.2/30</td></tr>
+          <tr><td>3</td><td>Team Gamma</td><td>22.8/30</td></tr>
+          <tr><td>4</td><td>Team Delta</td><td>19.6/30</td></tr>
+          <tr><td>5</td><td>Team Epsilon</td><td>16.4/30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-note text-center mt-2">Scores represent team averages. Individual results are not displayed.</p>
+    <div class="button-row mt-5">
+      <a class="btn btn-brand btn-size-md" href="/">Return Home</a>
+    </div>
+  </section>
+</main>
+
+  <script type="module" src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
 
 
 {% endblock %}
