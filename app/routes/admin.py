@@ -1,8 +1,9 @@
 from flask import Blueprint, redirect, render_template, url_for
 from flask_login import current_user, login_required, login_user, logout_user
 
-from app.forms.admin import LoginForm
+from app.forms.admin import LoginForm, OptionForm, ScenarioForm
 from app.services import auth
+from app.repositories import scenarios as scen_repo
 admin = Blueprint("admin", __name__, url_prefix="/admin")
 
 
@@ -32,3 +33,22 @@ def logout():
 @login_required
 def index():
     return render_template("admin/index.html")
+
+@admin.route("/scenarios")
+@login_required
+def scenario_list():
+    return render_template("admin/admin-scenarios.html", scenarios=scen_repo.list_all_scenarios())
+
+@admin.route("/create")
+@login_required
+def create_scenario():
+    form = ScenarioForm()
+    error = None
+    if form.validate_on_submit():
+        try:
+            scen_repo.create_product(form.data)
+        except ValueError as e:
+            error = str(e)
+        else:
+            return redirect(url_for("admin.admin-scenarios"))
+    return render_template("admin/scenario-new.html", form=form, error=error)
