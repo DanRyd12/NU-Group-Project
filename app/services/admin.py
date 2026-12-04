@@ -7,8 +7,10 @@ def register_admin(username, password):
     username = username.strip()
     if not username:
         raise ValueError("No username")
-    elif len(password) < 8:
+    elif len(password) < 15:
         raise ValueError("Must be atleast 8 charaters")
+    elif len(username) >= 64:
+        raise ValueError("Username is too long. Must be below 64 characters")
     elif repo_admin.get_by_username(username):
         raise ValueError("Already exists")
 
