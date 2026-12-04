@@ -14,8 +14,8 @@ def db_to_dict(scenario):
     }
 
 def create_scenario(scenario):
-    scoress = [o["score"] for o in scenario["options"]]
-    if sorted(scoress) != [0, 1, 3]:
+    scores = [o["score"] for o in scenario["options"]]
+    if sorted(scores) != [0, 1, 3]:
         raise ValueError("Options must be scored 3, 1 and 0 (one each).")
 
     scenario = Scenario(
@@ -24,3 +24,17 @@ def create_scenario(scenario):
         options=[AnswerOption(**o) for o in scenario["options"]],
     )
     return scen_repo.add(scenario)
+
+
+def edit_scenario(scenario):
+    scores = [o["score"] for o in scenario["options"]]
+    if sorted(scores) != [0, 1, 3]:
+        raise ValueError("Options must be scored 3, 1 and 0 (one each).")
+
+    scenario = Scenario(
+        question=scenario["question"].strip(),
+        context=(scenario["context"] or "").strip(),
+        options=[AnswerOption(**o) for o in scenario["options"]],
+    )
+    
+    return scen_repo.ed(scenario)
