@@ -1,0 +1,30 @@
+{% extends "template.html" %}
+
+{% block content %}
+
+{% include "partials/navbar_public.html" %}
+
+<main class="app-main" id="main">
+  <section class="w-content-740 mx-auto" id="quizRoot" aria-labelledby="quizQuestion">
+    <div class="alert alert-info app-alert d-none" id="quizEmpty" role="status"></div>
+    <div id="quizBody">
+      <p class="quiz-count" id="quizCount" aria-live="polite"></p>
+      <progress class="app-progress" id="quizProgress" value="0" max="10" aria-label="Quiz progress"></progress>
+      <h1 class="quiz-question" id="quizQuestion"></h1>
+      <p class="quiz-context" id="quizContext"></p>
+      <div class="answer-list" id="answerList" role="radiogroup" aria-labelledby="quizQuestion"></div>
+      <div class="feedback-box d-none" id="feedbackBox" role="status" aria-live="polite">
+        <h2 class="feedback-title" id="feedbackTitle"></h2>
+        <p class="feedback-text" id="feedbackText"></p>
+      </div>
+      <p class="review-note d-none" id="lockedNote">This question has already been completed, your answer cannot be changed.</p>
+      <div class="button-row quiz-actions" id="quizActions"></div>
+    </div>
+  </section>
+</main>
+
+
+
+  <script type="module" src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
+
+{% endblock %}

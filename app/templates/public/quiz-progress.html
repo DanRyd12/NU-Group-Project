@@ -1,0 +1,45 @@
+{% extends "template.html" %}
+
+{% block content %}
+
+{% include "partials/navbar_public.html" %}
+
+<main class="app-main" id="main">
+  <section class="w-content-800 mx-auto">
+    <div class="text-center mb-5">
+      <h1 class="page-title">Your Quiz History</h1>
+      <p class="page-subtitle">Track your previous attempts and see how your awareness of responsible AI use has improved.</p>
+    </div>
+    <div class="stat-grid stat-grid-2 mb-5">
+      <div class="stat-card">
+        <p class="stat-label">Latest Score</p>
+        <p class="stat-value" id="latestScore">23/30</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Overall Improvement</p>
+        <p class="stat-value is-positive" id="overallImprovement">+6</p>
+        <p class="stat-caption" id="improvementCaption">Since first attempt</p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="list-table list-table-lg">
+        <caption class="visually-hidden">Previous quiz attempts</caption>
+        <thead>
+          <tr><th scope="col" class="col-quarter">Attempt</th><th scope="col" class="col-quarter">Date</th><th scope="col" class="col-quarter">Score</th><th scope="col">Change</th></tr>
+        </thead>
+        <tbody id="historyBody">
+
+        </tbody>
+      </table>
+    </div>
+    <p class="text-note-italic text-center mt-2">Your quiz history is stored anonymously. No personal account is required.</p>
+    <div class="button-row mt-4">
+      <a class="btn btn-brand btn-size-md" href="{{ url_for('public.quiz') }}" data-action="start-quiz">Retake Quiz</a>
+      <a class="btn btn-outline-brand btn-border-2 btn-size-md" href="{{ url_for('public.quiz_results') }}">Back to Results</a>
+    </div>
+  </section>
+</main>
+
+  <script type="module" src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
+
+{% endblock %}

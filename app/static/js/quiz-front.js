@@ -25,7 +25,7 @@
 
   var ADMIN_USER = "admin";
   var ADMIN_PASS = "admin";
-  var FINAL_PAGE = "10-final-question.html";
+  var FINAL_PAGE = "/quiz/last";
 
   var TEAMS = [
     { name: "Team Alpha", sum: 27.5 * 12, count: 12 },
@@ -539,7 +539,7 @@
       }
       actions.appendChild(makeButton("View Results", "btn-brand btn-size-lg", function () {
         finishAttempt(attempt);
-        window.location.href = "04-results.html";
+        window.location.href = "/quiz/results";
       }));
     }
 

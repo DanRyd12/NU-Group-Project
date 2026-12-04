@@ -8,7 +8,23 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/project-style.css') }}">
 </head>
-<body class="app-body" data-page="{%- if request.path == '/' %}home{% elif request.path == '/leaderboard' %}leaderboard{% elif request.path == '/about' %}about{% elif request.path == '/quiz' %}quiz{% endif %}">
+{%- if request.path == '/' %}
+<body class="app-body" data-page="home">
+{% elif request.path == '/leaderboard' %}
+<body class="app-body" data-page="leaderboard">
+{% elif request.path == '/about' %}
+<body class="app-body" data-page="about">
+{% elif request.path == '/quiz' %}
+<body class="app-body" data-page="quiz">
+{% elif request.path == '/quiz/last' %}
+<body class="app-body" data-page="quiz" data-preset="final">
+{% elif request.path == '/quiz/results' %}
+<body class="app-body" data-page="results">
+{% elif request.path == '/quiz/progress' %}
+<body class="app-body" data-page="history">
+{% else %}
+<body>
+{% endif %}
     {% block content %}{% endblock %}
     <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     {% block scripts %}{% endblock %}
