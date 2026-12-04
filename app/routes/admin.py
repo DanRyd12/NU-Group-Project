@@ -39,27 +39,9 @@ def index():
 def scenario_list():
     return render_template("admin/admin-scenarios.html", scenarios=scen_repo.list_all_scenarios())
 
-@admin.route("/new", methods=["GET", "POST"])
+@admin.route("/scenario/new", methods=["GET", "POST"])
 @login_required
 def create_scenario():
-    form = ScenarioForm()
-    error = None
-    if form.validate_on_submit():
-        try:
-            scen_repo.scenarios(form.data)
-        except ValueError as e:
-            error = str(e)
-        else:
-            return redirect(url_for("admin.scenario_list"))
-    return render_template("admin/admin-add-scenario.html", form=form, error=error)
-
-@admin.route("/scenario/<int:scenario_id>/edit", methods=["GET", "POST"])
-@login_required
-def edit_scenarios(scen_id):
-    scenario = scen_repo.get_by_id(scen_id)
-
-    if scenario is None:
-        abort(404)
     form = ScenarioForm()
     error = None
     if form.validate_on_submit():
@@ -70,3 +52,23 @@ def edit_scenarios(scen_id):
         else:
             return redirect(url_for("admin.scenario_list"))
     return render_template("admin/admin-add-scenario.html", form=form, error=error)
+
+@admin.route("/scenario/<int:scenario_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_scenarios(scenario_id):
+    scenario = scen_repo.get_by_id(scenario_id)
+
+    if scenario is None:
+        abort(404)
+
+    form = ScenarioForm(obj=scenario)
+    error = None
+
+    if form.validate_on_submit():
+        try:
+            scenarios.edit_scenario(scenario, form.data)
+        except ValueError as e:
+            error = str(e)
+        else:
+            return redirect(url_for("admin.scenario_list"))
+    return render_template("admin/admin-edit-scenario.html", form=form, error=error, scenario=scenario)

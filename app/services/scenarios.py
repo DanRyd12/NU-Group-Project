@@ -26,15 +26,17 @@ def create_scenario(scenario):
     return scen_repo.add(scenario)
 
 
-def edit_scenario(scenario):
-    scores = [o["score"] for o in scenario["options"]]
+def edit_scenario(scenario, data):
+    scores = [o["score"] for o in data["options"]]
     if sorted(scores) != [0, 1, 3]:
         raise ValueError("Options must be scored 3, 1 and 0 (one each).")
 
-    scenario = Scenario(
-        question=scenario["question"].strip(),
-        context=(scenario["context"] or "").strip(),
-        options=[AnswerOption(**o) for o in scenario["options"]],
-    )
+    scenario.question = data["question"].strip()
+    scenario.context = (data["context"] or "").strip()
+
+    for option, new in zip(scenario.options, data["options"]):
+        option.text = new["text"]
+        option.score = new["score"]
+        option.feedback = new["feedback"]
     
-    return scen_repo.ed(scenario)
+    return scen_repo.add(scenario)
