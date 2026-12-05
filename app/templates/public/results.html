@@ -1,51 +1,97 @@
 {% extends "template.html" %}
 
+{% block title %}Results | AI Awareness{% endblock %}
+
+{#
+  public.results_page passes:
+    new - the latest QuizAttempts row for this anon_id (always present)
+    old - the attempt before it, or None
+  The score is read from the database, never from the browser.
+
+  The maximum is 3 points per answered scenario (30 for the normal 10), so the
+  bands scale if fewer scenarios were active. The 25/30 and 15/30 thresholds
+  come from the design.
+#}
 {% block content %}
+{% macro max_for(attempt) -%}{{ attempt.answers|length * 3 }}{%- endmacro %}
 
-  <nav class="navbar navbar-expand-lg app-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html">AI Awareness</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="leaderboard.html">Leaderboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        </ul>
-      </div>
+{% set new_max = max_for(new)|int %}
+{% set strong_min = (new_max * 25 / 30)|round(0, 'ceil')|int %}
+{% set dev_min = (new_max * 15 / 30)|round(0, 'ceil')|int %}
+{% set bands = [
+    {"key": "strong", "label": "Strong Awareness", "cls": "band-strong", "min": strong_min, "max": new_max},
+    {"key": "developing", "label": "Developing Awareness", "cls": "band-developing", "min": dev_min, "max": [dev_min, strong_min - 1]|max},
+    {"key": "needs", "label": "Needs Improvement", "cls": "band-needs", "min": 0, "max": [0, dev_min - 1]|max},
+] %}
+{% if new.score >= strong_min %}
+  {% set level = {"key": "strong", "label": "Strong Awareness", "cls": "level-strong",
+                  "desc": "You consistently make safe decisions when sharing information with AI tools. Keep it up!"} %}
+{% elif new.score >= dev_min %}
+  {% set level = {"key": "developing", "label": "Developing Awareness", "cls": "level-developing",
+                  "desc": "You have a good understanding of responsible AI use, but there are some areas where you could improve."} %}
+{% else %}
+  {% set level = {"key": "needs", "label": "Needs Improvement", "cls": "level-needs",
+                  "desc": "Several of your choices could expose sensitive information. Review the feedback and try the quiz again."} %}
+{% endif %}
+
+  <section class="w-content-600 mx-auto">
+    <div class="text-center">
+      <h1 class="page-title">Quiz Complete!</h1>
+      <p class="page-subtitle">Here’s how you performed on responsible AI sharing.</p>
     </div>
-  </nav>
 
-  <main class="container py-5">
-    <div class="w-content-sm mx-auto">
-      <header class="text-center mt-lg-4 mb-5">
-        <h1 class="page-title mb-3">Quiz Complete!</h1>
-        <p class="fs-18 text-secondary-ink mb-0">Here’s how you performed on responsible AI sharing.</p>
-      </header>
-
-      <section class="panel text-center px-4 py-4 mb-4">
-        <p class="score-value mb-3"><span id="scoreValue">23</span>/30</p>
-        <p class="fs-4 fw-semibold text-band-warn mb-3" id="scoreBandLabel">Developing Awareness</p>
-        <p class="text-secondary-ink mx-auto mb-1" id="scoreBandText" style="max-width: 520px;">You have a good understanding of responsible AI use, but there are some areas where you could improve</p>
-      </section>
-
-      <h2 class="fs-20 fw-semibold mb-3">Understanding your score</h2>
-      <div class="d-grid gap-2 mb-5">
-        <div class="score-band band-good" data-min="25" data-max="30"><span>25-30</span><span>Strong Awareness</span><span></span></div>
-        <div class="score-band band-warn" data-min="15" data-max="24"><span>15-24</span><span>Developing Awareness</span><span></span></div>
-        <div class="score-band band-bad"  data-min="0"  data-max="14"><span>0-14</span><span>Needs Improvement</span><span></span></div>
-      </div>
-
-      <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-4">
-        <a href="leaderboard.html" class="btn btn-primary btn-wide">View Leaderboard</a>
-        <a href="index.html" class="btn btn-outline-primary btn-wide">Return Home</a>
-      </div>
+    <div class="score-card">
+      <p class="score-value">{{ new.score }}/{{ new_max }}</p>
+      <p class="score-level {{ level.cls }}">{{ level.label }}</p>
+      <p class="score-desc">{{ level.desc }}</p>
     </div>
-  </main>
 
-  <script type="module" src="{{ url_for('static', filename='js/results.js') }}"></script>
+    <h2 class="section-title">Understanding your score</h2>
+    <div class="score-bands">
+      {% for band in bands %}
+      {% set current = band.key == level.key %}
+      <div class="score-band {{ band.cls }}{{ ' is-current' if current }}"{{ ' aria-current="true"'|safe if current }}>
+        <span>{{ band.min }}-{{ band.max }}</span><span>{{ band.label }}</span><span></span>
+      </div>
+      {% endfor %}
+    </div>
 
+    {# Retake comparison (design "retake"), shown once there is an earlier attempt. #}
+    {% if old %}
+    {% set diff = new.score - old.score %}
+    <div class="progress-panel">
+      <h2 class="progress-panel-title">Your Progress</h2>
+      <div class="stat-grid stat-grid-2">
+        <div class="stat-card">
+          <p class="stat-label">Previous Score</p>
+          <p class="stat-value">{{ old.score }}/{{ max_for(old) }}</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Latest Score</p>
+          <p class="stat-value">{{ new.score }}/{{ new_max }}</p>
+        </div>
+      </div>
+      {% if diff > 0 %}
+      <p class="points-diff">+{{ diff }} {{ "Point" if diff == 1 else "Points" }}</p>
+      <p class="text-note text-center mb-0">Improvement since your previous attempt</p>
+      {% elif diff < 0 %}
+      <p class="points-diff is-negative">−{{ -diff }} {{ "Point" if diff == -1 else "Points" }}</p>
+      <p class="text-note text-center mb-0">Change since your previous attempt</p>
+      {% else %}
+      <p class="points-diff is-neutral">No change</p>
+      <p class="text-note text-center mb-0">Same score as your previous attempt</p>
+      {% endif %}
+    </div>
+    {% endif %}
 
+    <div class="button-row results-actions">
+      <a class="btn btn-brand btn-size-md" href="{{ url_for('public.leaderboard') }}">View Leaderboard</a>
+      <a class="btn btn-outline-brand btn-size-md" href="{{ url_for('public.index') }}">Return Home</a>
+    </div>
+    <div class="text-center">
+      <h2 class="retake-cta-title">Ready to test yourself again?</h2>
+      <p class="text-note">Retake the quiz after a few weeks to reinforce what you’ve learned.</p>
+      <a class="btn btn-outline-brand btn-border-2 btn-size-md mt-2" href="{{ url_for('public.quiz') }}">Retake Quiz</a>
+    </div>
+  </section>
 {% endblock %}

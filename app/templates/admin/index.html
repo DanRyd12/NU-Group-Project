@@ -1,7 +1,22 @@
 {% extends "template.html" %}
 
-{% block title %}Admin · NU Group Project{% endblock %}
+{% block title %}Admin | AI Awareness{% endblock %}
+
+{% block nav %}{% include "partials/navbar_admin.html" %}{% endblock %}
 
 {% block content %}
-<h1>Admin</h1>
+  {# Landing page after login (admin.index). There is no design for it, so it reuses the About page's card style. #}
+  {# The <h1> has no class because tests/test_app.py looks for the exact markup "<h1>Admin</h1>";
+     .admin-home h1 in app-extras.css gives it the page-title look. #}
+  <section class="w-content-620 mx-auto admin-home">
+    <div class="text-center mb-4">
+      <h1>Admin</h1>
+      <p class="page-subtitle">Signed in as {{ current_user.username }}.</p>
+    </div>
+    <article class="info-card">
+      <h2 class="info-card-title">Scenarios</h2>
+      <p class="info-card-text mb-4">Add and edit the quiz scenarios, their answer options, scores and feedback, and choose which ones are active in the quiz.</p>
+      <a class="btn btn-brand btn-size-sm" href="{{ url_for('admin.scenario_list') }}">Manage Scenarios</a>
+    </article>
+  </section>
 {% endblock %}

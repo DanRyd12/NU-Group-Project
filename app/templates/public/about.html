@@ -1,11 +1,8 @@
 {% extends "template.html" %}
 
+{% block title %}About | AI Awareness{% endblock %}
+
 {% block content %}
-
-{% include "partials/navbar_public.html" %}
-
-
-<main class="app-main" id="main">
   <section class="w-content-620 mx-auto">
     <div class="text-center mb-4">
       <h1 class="page-title">About This Quiz</h1>
@@ -24,11 +21,7 @@
       <p class="info-card-text">Yes. You do not need to provide your name or personal details. Results are associated with an assigned team identifier, and the leaderboard displays team averages rather than individual scores.</p>
     </article>
     <div class="button-row mt-5 pt-4">
-      <a class="btn btn-brand btn-size-md" href="{{ url_for('public.quiz') }}" data-action="start-quiz">Start Quiz</a>
+      <a class="btn btn-brand btn-size-md" href="{{ url_for('public.quiz') }}">Start Quiz</a>
     </div>
   </section>
-</main>
-<script src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
-
-
 {% endblock %}

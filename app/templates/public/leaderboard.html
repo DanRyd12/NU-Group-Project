@@ -1,10 +1,8 @@
 {% extends "template.html" %}
 
+{% block title %}Leaderboard | AI Awareness{% endblock %}
+
 {% block content %}
-
-{% include "partials/navbar_public.html" %}
-
-<main class="app-main" id="main">
   <section class="w-content-800 mx-auto">
     <div class="text-center mb-5">
       <h1 class="page-title">Team Leaderboard</h1>
@@ -16,23 +14,30 @@
         <thead>
           <tr><th scope="col" class="col-rank">Rank</th><th scope="col">Team</th><th scope="col" class="col-score">Average Score</th></tr>
         </thead>
-        <tbody id="leaderboardBody">
-          <tr><td>1</td><td>Team Alpha</td><td>27.5/30</td></tr>
-          <tr><td>2</td><td>Team Beta</td><td>25.2/30</td></tr>
-          <tr><td>3</td><td>Team Gamma</td><td>22.8/30</td></tr>
-          <tr><td>4</td><td>Team Delta</td><td>19.6/30</td></tr>
-          <tr><td>5</td><td>Team Epsilon</td><td>16.4/30</td></tr>
+        <tbody>
+          {#
+            The leaderboard route does not pass any data yet (teams are not
+            assigned to attempts). When it does, pass a list of
+            {"name": ..., "average": ...} sorted best first as `teams`
+            and these rows are replaced. Until then the design's sample rows show.
+          #}
+          {% if teams is defined and teams %}
+            {% for team in teams %}
+            <tr><td>{{ loop.index }}</td><td>{{ team.name }}</td><td>{{ "%.1f"|format(team.average) }}/30</td></tr>
+            {% endfor %}
+          {% else %}
+            <tr><td>1</td><td>Team Alpha</td><td>27.5/30</td></tr>
+            <tr><td>2</td><td>Team Beta</td><td>25.2/30</td></tr>
+            <tr><td>3</td><td>Team Gamma</td><td>22.8/30</td></tr>
+            <tr><td>4</td><td>Team Delta</td><td>19.6/30</td></tr>
+            <tr><td>5</td><td>Team Epsilon</td><td>16.4/30</td></tr>
+          {% endif %}
         </tbody>
       </table>
     </div>
     <p class="text-note text-center mt-2">Scores represent team averages. Individual results are not displayed.</p>
     <div class="button-row mt-5">
-      <a class="btn btn-brand btn-size-md" href="/">Return Home</a>
+      <a class="btn btn-brand btn-size-md" href="{{ url_for('public.index') }}">Return Home</a>
     </div>
   </section>
-</main>
-
-  <script type="module" src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
-
-
 {% endblock %}

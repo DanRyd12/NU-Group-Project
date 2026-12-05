@@ -1,30 +1,50 @@
 {% extends "template.html" %}
 
+{% block title %}Quiz | AI Awareness{% endblock %}
+
 {% block content %}
+  {#
+    Everything inside #quizRoot is filled in by static/js/public/quiz.js, which
+    talks to the /api/quiz endpoints. The data-* attributes give the script its
+    URLs so nothing is hard-coded in JavaScript.
+  #}
+  <section class="w-content-740 mx-auto" id="quizRoot" aria-labelledby="quizQuestion"
+           data-api-quiz="{{ url_for('api.get_quiz') }}"
+           data-api-answer="{{ url_for('api.post_quiz') }}"
+           data-api-finish="{{ url_for('api.post_results') }}"
+           data-api-reset="{{ url_for('api.reset_quiz') }}"
+           data-results-url="{{ url_for('public.results_page') }}"
+           data-img-empty="{{ url_for('static', filename='img/selection-empty.svg') }}"
+           data-img-filled="{{ url_for('static', filename='img/selection-filled.svg') }}"
+           data-img-back="{{ url_for('static', filename='img/arrow-back.svg') }}">
 
-{% include "partials/navbar_public.html" %}
+    <p class="text-note text-center" id="quizLoading" role="status">Loading quiz…</p>
 
-  <main class="app-main" id="main">
-    <section class="w-content-740 mx-auto" id="quizRoot" aria-labelledby="quizQuestion">
-      <div class="alert alert-info app-alert d-none" id="quizEmpty" role="status"></div>
-      <div id="quizBody">
-        <p class="quiz-count" id="quizCount" aria-live="polite"></p>
-        <progress class="app-progress" id="quizProgress" value="0" max="10" aria-label="Quiz progress"></progress>
-        <h1 class="quiz-question" id="quizQuestion"></h1>
-        <p class="quiz-context" id="quizContext"></p>
-        <div class="answer-list" id="answerList" role="radiogroup" aria-labelledby="quizQuestion"></div>
-        <div class="feedback-box d-none" id="feedbackBox" role="status" aria-live="polite">
-          <h2 class="feedback-title" id="feedbackTitle"></h2>
-          <p class="feedback-text" id="feedbackText"></p>
-        </div>
-        <p class="review-note d-none" id="lockedNote">This question has already been completed, your answer cannot be changed.</p>
-        <div class="button-row quiz-actions" id="quizActions"></div>
+    <div class="alert alert-info app-alert d-none" id="quizEmpty" role="status">
+      There are no quiz scenarios available at the moment. Please try again later.
+    </div>
+
+    <div class="alert alert-danger app-alert d-none" id="quizError" role="alert">
+      <p class="mb-2" id="quizErrorText"></p>
+      <button class="btn btn-outline-brand btn-sm d-none" type="button" id="quizRestart">Restart quiz</button>
+    </div>
+
+    <div class="d-none" id="quizBody">
+      <p class="quiz-count" id="quizCount" aria-live="polite"></p>
+      <progress class="app-progress" id="quizProgress" value="0" max="10" aria-label="Quiz progress"></progress>
+      <h1 class="quiz-question" id="quizQuestion" tabindex="-1"></h1>
+      <p class="quiz-context" id="quizContext"></p>
+      <div class="answer-list" id="answerList" role="radiogroup" aria-labelledby="quizQuestion"></div>
+      <div class="feedback-box d-none" id="feedbackBox" role="status" aria-live="polite" tabindex="-1">
+        <h2 class="feedback-title" id="feedbackTitle"></h2>
+        <p class="feedback-text" id="feedbackText"></p>
       </div>
-    </section>
-  </main>
+      <p class="review-note d-none" id="lockedNote">This question has already been completed, your answer cannot be changed.</p>
+      <div class="button-row quiz-actions" id="quizActions"></div>
+    </div>
+  </section>
+{% endblock %}
 
-
-
-  <script type="module" src="{{ url_for('static', filename='js/quiz-front.js') }}"></script>
-
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/public/quiz.js') }}"></script>
 {% endblock %}

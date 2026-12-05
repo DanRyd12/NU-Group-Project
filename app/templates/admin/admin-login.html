@@ -1,39 +1,34 @@
 {% extends "template.html" %}
 
-{% block title %}Admin · NU Group Project{% endblock %}
+{% block title %}Admin Login | AI Awareness{% endblock %}
+
+{% block nav %}{% include "partials/navbar_brand.html" %}{% endblock %}
 
 {% block content %}
-  <nav class="navbar app-navbar">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html">AI Awareness</a>
+  <section class="w-content-500 mx-auto">
+    <div class="text-center mb-5">
+      <h1 class="page-title">Admin Login</h1>
+      <p class="page-subtitle">Sign in for admin access</p>
     </div>
-  </nav>
-
-  <main class="container py-5">
-    <div class="w-content-login mx-auto">
-      <header class="text-center mt-lg-5 mb-5">
-        <h1 class="page-title mb-4">Admin Login</h1>
-        <p class="fs-18 text-secondary-ink mb-0">Sign in for admin access</p>
-      </header>
-
-      <form class="panel px-4 px-sm-5 pt-4 pb-4" action="{{ url_for('admin.login') }}" method="post">
-        {{ form.hidden_tag() }}
-        {% if error %}
-        <div class="alert alert-danger" role="alert">{{ error }}</div>
-        {% endif %}
-        <div class="mb-3 pt-2">
-          <label for="username" class="form-label form-label-strong">Username</label>
-          <input type="text" class="form-control form-control-tall login-input" id="username" name="username" placeholder="Enter Username" autocomplete="username" maxlength="64" value="{{ form.username.data or '' }}" required>
-        </div>
-        <div class="mb-4">
-          <label for="password" class="form-label form-label-strong">Password</label>
-          <input type="password" class="form-control form-control-tall login-input" id="password" name="password" placeholder="Enter Password" autocomplete="current-password" required>
-        </div>
-        <div class="text-center pb-1">
-          <button type="submit" class="btn btn-primary btn-login">Login</button>
-        </div>
-      </form>
-    </div>
-  </main>
+    {# Plain form POST to admin.login (Flask-WTF LoginForm). Authentication is server-side only. #}
+    <form class="form-panel form-panel-login" action="{{ url_for('admin.login') }}" method="post">
+      {{ form.hidden_tag() }}
+      {% if error %}
+      <div class="alert alert-danger app-alert" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="mb-3">
+        {{ form.username.label(class_="form-label form-label-app") }}
+        {{ form.username(class_="form-control form-control-app form-control-login", placeholder="Enter Username",
+                         autocomplete="username", maxlength=64, required=True) }}
+      </div>
+      <div class="mb-4">
+        {{ form.password.label(class_="form-label form-label-app") }}
+        {{ form.password(class_="form-control form-control-app form-control-login", placeholder="Enter Password",
+                         autocomplete="current-password", maxlength=256, required=True) }}
+      </div>
+      <div class="text-center mb-2">
+        <button class="btn btn-brand btn-size-login" type="submit">Login</button>
+      </div>
+    </form>
+  </section>
 {% endblock %}
-

@@ -1,17 +1,16 @@
 {% extends "template.html" %}
 
+{% block title %}Home | AI Awareness{% endblock %}
+
 {% block content %}
-{% include "partials/navbar_public.html" %}
-<main class="app-main" id="main">
   <section class="home-hero text-center">
     <h1 class="page-title page-title-lg">Are you sharing too much with AI?</h1>
     <p class="page-subtitle page-subtitle-strong">Test your knowledge of responsible AI use.</p>
     <div class="home-info w-content-600">
-      <span><span id="questionCount">10</span> Questions</span>
+      <span>10 Questions</span>
       <span>Anonymous</span>
     </div>
-    <a class="btn btn-brand btn-size-xl" href="{{ url_for('public.quiz') }}" data-action="start-quiz">Start Quiz</a>
+    <a class="btn btn-brand btn-size-xl" href="{{ url_for('public.quiz') }}">Start Quiz</a>
     <p class="text-note home-note">Your answers are anonymous. No personal information is required.</p>
   </section>
-</main>
 {% endblock %}

@@ -1,16 +1,22 @@
-<!-- partials/navbar_public.html -->
+{# Public site navigation. The active link is worked out from the Flask endpoint. #}
+{% set nav_items = [
+    ("public.index", "Home"),
+    ("public.leaderboard", "Leaderboard"),
+    ("public.about", "About"),
+] %}
 <header class="app-nav">
   <nav class="navbar navbar-expand-md" aria-label="Main navigation">
     <div class="container-fluid app-nav-inner">
-      <a class="navbar-brand app-brand" href="/">AI Awareness</a>
+      <a class="navbar-brand app-brand" href="{{ url_for('public.index') }}">AI Awareness</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-end" id="mainNav">
         <ul class="navbar-nav app-nav-list">
-          <li class="nav-item"><a class="nav-btn {{ 'active' if request.path == '/' else '' }}" href="/" {%- if request.path == '/' %} aria-current="page"{% endif %}>Home</a></li>
-          <li class="nav-item"><a class="nav-btn {{ 'active' if request.path == '/leaderboard' else '' }}" href="/leaderboard" {%- if request.path == '/leaderboard' %} aria-current="page"{% endif %}>Leaderboard</a></li>
-          <li class="nav-item"><a class="nav-btn {{ 'active' if request.path == '/about' else '' }}" href="/about" {%- if request.path == '/about' %} aria-current="page"{% endif %}>About</a></li>
+          {% for endpoint, label in nav_items %}
+          {% set is_active = request.endpoint == endpoint %}
+          <li class="nav-item"><a class="nav-btn{{ ' active' if is_active }}" href="{{ url_for(endpoint) }}"{{ ' aria-current="page"'|safe if is_active }}>{{ label }}</a></li>
+          {% endfor %}
         </ul>
       </div>
     </div>
