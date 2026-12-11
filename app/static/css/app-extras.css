@@ -1,0 +1,97 @@
+/* ==========================================================================
+   AI Awareness – Flask app additions
+   project-style.css is copied unchanged from the prototype (the design file).
+   This file only adds styles for elements the Flask app needs that the
+   designs do not have, so the design file can be replaced without merging.
+   Classes only: the Content-Security-Policy blocks style="" attributes.
+   ========================================================================== */
+
+/* ---------- Admin nav: Log Out is a POST form, styled like the nav links ---------- */
+.nav-form {
+  margin: 0;
+}
+
+button.nav-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Scenario form ---------- */
+.label-optional {
+  font-weight: 400;
+  color: var(--app-slate-600);
+}
+
+/* Answer text uses a one-row textarea (TextAreaField) that looks like the design's input. */
+.form-control-answer {
+  resize: vertical;
+}
+
+.form-control-feedback {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Full-width rows inside the two-column answer grid. */
+.answer-fields .field-span {
+  grid-column: 1 / -1;
+}
+
+.answer-divider {
+  margin: 6px 0;
+  color: var(--app-slate-300);
+  opacity: 1;
+}
+
+/* Keep room for Bootstrap's select arrow; project-style.css padding would cover it. */
+.form-select.form-control-score {
+  padding-right: 2.25rem;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--app-risky-text);
+}
+
+.form-check-app .form-check-input {
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.15em;
+  border-color: var(--app-slate-400);
+}
+
+.form-check-app .form-check-input:checked {
+  background-color: var(--app-brand);
+  border-color: var(--app-brand);
+}
+
+.form-check-app .form-check-label {
+  padding-left: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--app-slate-900);
+}
+
+/* ---------- Scenario list status ---------- */
+.status-active {
+  font-weight: 600;
+  color: var(--app-good-text);
+}
+
+.status-inactive {
+  color: var(--app-slate-600);
+}
+
+/* ---------- Quiz: buttons disabled while a request is in flight ---------- */
+.btn.is-busy {
+  cursor: progress;
+}
+
+/* ---------- Admin home: plain <h1> (kept class-free for the tests) styled as .page-title ---------- */
+.admin-home h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}

@@ -1,0 +1,24 @@
+{# Admin navigation. Log Out is a POST form because admin.logout only accepts POST
+   (a GET link would 405, and a POST stops other sites logging admins out via a link). #}
+<header class="app-nav">
+  <nav class="navbar navbar-expand-md" aria-label="Admin navigation">
+    <div class="container-fluid app-nav-inner">
+      <a class="navbar-brand app-brand" href="{{ url_for('admin.index') }}">AI Awareness</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="adminNav">
+        <ul class="navbar-nav app-nav-list">
+          {% set on_scenarios = request.endpoint in ("admin.scenario_list", "admin.create_scenario", "admin.edit_scenarios") %}
+          <li class="nav-item"><a class="nav-btn{{ ' active' if on_scenarios }}" href="{{ url_for('admin.scenario_list') }}"{{ ' aria-current="page"'|safe if request.endpoint == "admin.scenario_list" }}>Scenarios</a></li>
+          <li class="nav-item">
+            <form class="nav-form" action="{{ url_for('admin.logout') }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="nav-btn" type="submit">Log Out</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
