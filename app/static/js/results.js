@@ -3,9 +3,9 @@
 
   const BANDS = [
     { min: 25, label: 'Strong Awareness', cls: 'text-band-good',
-      text: 'You have a strong understanding of responsible AI use. Keep applying these habits.' },
+      text: 'You have a strong understanding of staying safe online. Keep applying these habits.' },
     { min: 15, label: 'Developing Awareness', cls: 'text-band-warn',
-      text: 'You have a good understanding of responsible AI use, but there are some areas where you could improve' },
+      text: 'You have a good understanding of staying safe online, but there are some areas where you could improve' },
     { min: 0, label: 'Needs Improvement', cls: 'text-band-bad',
       text: 'Some of your choices could put personal or sensitive information at risk. Review the feedback and try again.' }
   ];
