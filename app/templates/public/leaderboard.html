@@ -1,6 +1,6 @@
 {% extends "template.html" %}
 
-{% block title %}Leaderboard | AI Awareness{% endblock %}
+{% block title %}Leaderboard | Cybersafety for Freshers{% endblock %}
 
 {% block content %}
   <section class="w-content-800 mx-auto">
@@ -16,22 +16,24 @@
         </thead>
         <tbody>
           {#
-            The leaderboard route does not pass any data yet (teams are not
-            assigned to attempts). When it does, pass a list of
-            {"name": ..., "average": ...} sorted best first as `teams`
-            and these rows are replaced. Until then the design's sample rows show.
+            public.leaderboard passes `teams`, best average first, then teams
+            with no attempts: [{"id", "name", "average" (None if no attempts), "attempts"}].
+            `current_team_id` is the team chosen in this browser session (or None);
+            that row gets a "Your team" badge.
           #}
-          {% if teams is defined and teams %}
-            {% for team in teams %}
-            <tr><td>{{ loop.index }}</td><td>{{ team.name }}</td><td>{{ "%.1f"|format(team.average) }}/30</td></tr>
-            {% endfor %}
+          {% for team in teams %}
+          {% set is_mine = current_team_id is not none and team.id == current_team_id %}
+          <tr>
+            <td>{{ loop.index if team.average is not none else "–" }}</td>
+            <td>
+              {{ team.name }}
+              {% if is_mine %}<span class="team-badge">Your team</span>{% endif %}
+            </td>
+            <td>{% if team.average is not none %}{{ "%.1f"|format(team.average) }}/30{% else %}<span class="stat-none">No scores yet</span>{% endif %}</td>
+          </tr>
           {% else %}
-            <tr><td>1</td><td>Team Alpha</td><td>27.5/30</td></tr>
-            <tr><td>2</td><td>Team Beta</td><td>25.2/30</td></tr>
-            <tr><td>3</td><td>Team Gamma</td><td>22.8/30</td></tr>
-            <tr><td>4</td><td>Team Delta</td><td>19.6/30</td></tr>
-            <tr><td>5</td><td>Team Epsilon</td><td>16.4/30</td></tr>
-          {% endif %}
+          <tr><td class="empty-row" colspan="3">No teams yet.</td></tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
