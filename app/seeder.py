@@ -6,12 +6,27 @@ import click
 from sqlalchemy import func, select
 
 from app.db import db_session as session
-from app.models import Scenario, AnswerOption
+from app.models import Scenario, AnswerOption, Team
 from app.services.admin import register_admin
+
+# Team names from the leaderboard design (static/12-leaderboard.html)
+TEAM_NAMES = ["Team Alpha", "Team Beta", "Team Gamma", "Team Delta", "Team Epsilon"]
+
+
+def seed_teams():
+    # Teams are seeded separately from scenarios, so an existing database
+    # that already has scenarios still gets its teams.
+    if session.scalar(select(func.count()).select_from(Team)):
+        return
+    session.add_all(Team(name=n) for n in TEAM_NAMES)
+    session.commit()
+    click.echo(f"Added {len(TEAM_NAMES)} Teams")
+
 
 def reg_command(app):
     @app.cli.command("init-db-data")
     def init_db_data():
+        seed_teams()
 
         count = session.scalar(select(func.count()).select_from(Scenario))
         if count:
