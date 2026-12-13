@@ -9,8 +9,14 @@ Requires Python 3.12+ (3.13 recommended).
 python3.13 -m venv .venv
 source .venv\Scripts\activate    # Linux: .venv/bin/activate 
 pip install -e ".[dev]"          # If you're getting errors it could be down to pip not being in your PATH.
+flask --app wsgi init-db-data    # This will set up the database by using the seeder
 flask --app wsgi run --debug
 ```
+
+'''bash
+For admin login
+Username: devAdmin
+Password: DevOnlyChangeMe123!!
 
 Then open http://127.0.0.1:5000. The SQLite database is created at `instance/app.db`.
 

@@ -72,3 +72,9 @@ def edit_scenarios(scenario_id):
         else:
             return redirect(url_for("admin.scenario_list"))
     return render_template("admin/admin-edit-scenario.html", form=form, error=error, scenario=scenario)
+
+
+@admin.route("/scenarios")
+@login_required
+def scenario_list():
+    return render_template("admin/admin-scenarios.html", scenarios=scen_repo.list_all_scenarios())

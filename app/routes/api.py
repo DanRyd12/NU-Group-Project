@@ -96,3 +96,13 @@ def post_results():
     session.pop(ANSWERS_KEY, None)
 
     return response
+
+@api.post("/set_team")
+def set_team():
+    y = y
+
+@api.post("/get_team")
+def get_team():
+    x = x
+
+    return
