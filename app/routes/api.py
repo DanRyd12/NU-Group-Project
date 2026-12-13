@@ -5,12 +5,14 @@ import app.services.scenarios as scens
 import app.repositories.scenarios as repo_scens
 import app.routes.anon_id as ser_id
 import app.repositories.quiz_attempt as repo_qa
+import app.repositories.teams as repo_teams
 from app.models import QuizAttempts, AnswerAttempts
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
 # Session key for this user's {scenario_id: option_id} answers
 ANSWERS_KEY = "sens_completed" # Adding global so it's not a magic word or whatever it's called for strings (search magic numbers if you don't know why I'm doing this)
+TEAM_KEY = "team_id"
 COOKIE = "anon_id"
 YEAR = 60 * 60 * 24 * 365
 #Same with error codes. use the HTTPStatus ones. Only thought of now that I did the answer key thing. If unsure which one to use either ask ai or search
@@ -75,7 +77,7 @@ def post_results():
     total_score = sum(i.score for i in results)
 
     anon_id = ser_id.get_anon_id()
-
+    team_id=session.get(TEAM_KEY)
     response = make_response({"score": total_score})
     response.set_cookie(
         COOKIE, anon_id, 
@@ -87,6 +89,7 @@ def post_results():
 
     QuizAttempt = QuizAttempts(
         participant_id = anon_id,
+        team_id=session.get(TEAM_KEY),
         score=total_score,
         answers=[AnswerAttempts(answer_option_id=a.id) for a in results]        
     )
@@ -97,12 +100,19 @@ def post_results():
 
     return response
 
-@api.post("/set_team")
+@api.post("/team")
 def set_team():
-    y = y
+    data = request.get_json(silent=True) or {}
+    team_id = data.get("team_id")
 
-@api.post("/get_team")
+    if not isinstance(team_id, int) or isinstance(team_id, bool):
+        abort(status.BAD_REQUEST)
+    if repo_teams.get_by_id(team_id) is None:
+        abort(status.NOT_FOUND)
+
+    session[TEAM_KEY] = team_id
+    return {"team_id": team_id}
+
+@api.get("/team")
 def get_team():
-    x = x
-
-    return
+    return {"current": session.get(TEAM_KEY)}
