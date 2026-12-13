@@ -42,3 +42,20 @@ def edit_scenario(scenario, data):
         option.feedback = new["feedback"]
     
     return scen_repo.add(scenario)
+
+
+def miss_rates():
+    rows = scen_repo.get_miss_counts()
+    result = [
+        {
+            "id": r.id,
+            "question": r.question,
+            "total": r.total,
+            "missed": r.missed,
+            "percent": round(100 * r.missed / r.total) if r.total else 0,
+        }
+        for r in rows
+    ]
+
+   # Lamba suggestion by claude
+    return sorted(result, key=lambda d: d["percent"], reverse=True)

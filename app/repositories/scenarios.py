@@ -1,8 +1,8 @@
-from sqlalchemy import select
+from sqlalchemy import select, case, func
 from sqlalchemy.orm import selectinload
 
 from app.db import db_session as session
-from app.models import Scenario, AnswerOption
+from app.models import Scenario, AnswerOption, AnswerAttempts
 
 def list_scenarios():
     stmt = (
@@ -45,3 +45,19 @@ def toggle_active(scenario_id):
 
     return scenario
 
+# Helped by Claude
+def get_miss_counts():
+    stmt = (
+        select(
+            Scenario.id,
+            Scenario.question,
+            func.count(AnswerAttempts.id).label("total"),
+            func.count(case((AnswerOption.score == 0, AnswerAttempts.id))).label("missed"),
+        )
+        .select_from(Scenario)
+        .join(AnswerOption, AnswerOption.scenario_id == Scenario.id)
+        .outerjoin(AnswerAttempts, AnswerAttempts.answer_option_id == AnswerOption.id)
+        .group_by(Scenario.id)
+        .order_by(Scenario.id)
+    )
+    return session.execute(stmt).all()
