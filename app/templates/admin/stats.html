@@ -1,0 +1,57 @@
+{% extends "template.html" %}
+
+{% block title %}Statistics | Cybersafety for Freshers{% endblock %}
+
+{% block nav %}{% include "partials/navbar_admin.html" %}{% endblock %}
+
+{% block content %}
+  {#
+    admin.scenario_stats passes `stats`: a list of dicts, most-missed first:
+      {"id": 3, "question": "...", "total": 4, "missed": 3, "percent": 75}
+    total  = times the scenario has been answered
+    missed = times the 0-point option was picked
+    A scenario with total 0 has percent 0, so it shows "No answers yet" instead.
+    The bar is a <progress> element because the CSP blocks inline style="" widths.
+  #}
+  <section class="w-content-800 mx-auto">
+    <h1 class="page-title mb-3">Quiz Statistics</h1>
+    <p class="page-subtitle mb-5">See which scenarios learners most often get wrong, so you can spot where more guidance is needed.</p>
+    <div class="table-responsive">
+      <table class="list-table">
+        <caption class="visually-hidden">Scenarios by how often the 0-point answer was chosen, most-missed first</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-id">ID</th>
+            <th scope="col">Scenario</th>
+            <th scope="col" class="col-stat">Answered</th>
+            <th scope="col" class="col-stat">0 points</th>
+            <th scope="col" class="col-percent">Responses with 0 points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in stats %}
+          <tr>
+            <td>{{ "%03d"|format(s.id) }}</td>
+            <td>{{ s.question|truncate(80, killwords=False, end="…") }}</td>
+            {% if s.total %}
+            <td>{{ s.total }}</td>
+            <td>{{ s.missed }}</td>
+            <td>
+              <span class="stat-percent">{{ s.percent }}%</span>
+              <progress class="miss-bar" max="100" value="{{ s.percent }}" aria-hidden="true">{{ s.percent }}%</progress>
+            </td>
+            {% else %}
+            <td>0</td>
+            <td>0</td>
+            <td class="stat-none">No answers yet</td>
+            {% endif %}
+          </tr>
+          {% else %}
+          <tr><td class="empty-row" colspan="5">No scenarios yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-note-sm text-center mt-2">Statistics are calculated from anonymous quiz attempts. No personally identifiable learner information is displayed.</p>
+  </section>
+{% endblock %}
