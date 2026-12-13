@@ -76,4 +76,4 @@ def edit_scenarios(scenario_id):
 @admin.route("/stats")
 @login_required
 def scenario_stats():
-    render_template("admin/stats.html", stats=scenarios.miss_rates())
+    return render_template("admin/stats.html", stats=scenarios.miss_rates())

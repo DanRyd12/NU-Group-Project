@@ -1,7 +1,8 @@
-from flask import Blueprint, render_template, redirect, url_for
+from flask import Blueprint, render_template, redirect, url_for, session
 
 import app.routes.anon_id as ser_id
 import app.repositories.quiz_attempt as repo_qa
+import app.repositories.teams as repo_teams
 
 public = Blueprint("public", __name__)
 
@@ -33,7 +34,14 @@ def about():
 
 @public.route("/leaderboard")
 def leaderboard():
-    return render_template("public/leaderboard.html")
+    rows = repo_teams.get_team_averages()
+    # Teams with scores first (best average first), then teams with no attempts yet
+    teams = sorted(
+        ({"id": r.id, "name": r.name, "average": r.average, "attempts": r.attempts} for r in rows),
+        key=lambda t: (t["average"] is None, -(t["average"] or 0), t["name"]),
+    )
+    # "team_id" is the session key api.py uses for the player's chosen team
+    return render_template("public/leaderboard.html", teams=teams, current_team_id=session.get("team_id"))
 
 @public.route("/results")
 def results_page():
