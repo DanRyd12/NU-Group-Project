@@ -1,6 +1,6 @@
 {% extends "template.html" %}
 
-{% block title %}Results | AI Awareness{% endblock %}
+{% block title %}Results | Cybersafety for Freshers{% endblock %}
 
 {#
   public.results_page passes:
@@ -25,10 +25,10 @@
 ] %}
 {% if new.score >= strong_min %}
   {% set level = {"key": "strong", "label": "Strong Awareness", "cls": "level-strong",
-                  "desc": "You consistently make safe decisions when sharing information with AI tools. Keep it up!"} %}
+                  "desc": "You consistently make safe decisions and stay safe online. Keep it up!"} %}
 {% elif new.score >= dev_min %}
   {% set level = {"key": "developing", "label": "Developing Awareness", "cls": "level-developing",
-                  "desc": "You have a good understanding of responsible AI use, but there are some areas where you could improve."} %}
+                  "desc": "You have a good understanding of staying safe online, but there are some areas where you could improve."} %}
 {% else %}
   {% set level = {"key": "needs", "label": "Needs Improvement", "cls": "level-needs",
                   "desc": "Several of your choices could expose sensitive information. Review the feedback and try the quiz again."} %}
@@ -37,7 +37,7 @@
   <section class="w-content-600 mx-auto">
     <div class="text-center">
       <h1 class="page-title">Quiz Complete!</h1>
-      <p class="page-subtitle">Here’s how you performed on responsible AI sharing.</p>
+      <p class="page-subtitle">Here’s how you performed on staying safe online.</p>
     </div>
 
     <div class="score-card">

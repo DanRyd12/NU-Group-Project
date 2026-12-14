@@ -1,16 +1,36 @@
 {% extends "template.html" %}
 
-{% block title %}Home | AI Awareness{% endblock %}
+{% block title %}Home | Cybersafety for Freshers{% endblock %}
 
 {% block content %}
   <section class="home-hero text-center">
-    <h1 class="page-title page-title-lg">Are you sharing too much with AI?</h1>
-    <p class="page-subtitle page-subtitle-strong">Test your knowledge of responsible AI use.</p>
+    <h1 class="page-title page-title-lg">Are you ready for life online at university?</h1>
+    <p class="page-subtitle page-subtitle-strong">Test how well you can spot the scams and risks new students face.</p>
     <div class="home-info w-content-600">
       <span>10 Questions</span>
       <span>Anonymous</span>
     </div>
-    <a class="btn btn-brand btn-size-xl" href="{{ url_for('public.quiz') }}">Start Quiz</a>
+    {#
+      Team choice (static/js/public/team.js). The options come from GET /api/teams,
+      the current choice from GET /api/team, and Start Quiz sends POST /api/team
+      before going to the quiz. Start Quiz stays disabled until a team is picked.
+    #}
+    <form class="team-picker mx-auto" id="teamForm"
+          data-api-teams="{{ url_for('api.list_teams') }}"
+          data-api-team="{{ url_for('api.get_team') }}"
+          data-api-set-team="{{ url_for('api.set_team') }}"
+          data-quiz-url="{{ url_for('public.quiz') }}">
+      <label class="form-label form-label-app" for="teamSelect">Choose your team</label>
+      <select class="form-select form-control-app form-control-team" id="teamSelect" name="team" required aria-describedby="teamError">
+        <option value="" selected disabled>Loading teams…</option>
+      </select>
+      <p class="field-error d-none" id="teamError" role="alert"></p>
+      <button class="btn btn-brand btn-size-xl team-start" id="startQuiz" type="submit" disabled>Start Quiz</button>
+    </form>
     <p class="text-note home-note">Your answers are anonymous. No personal information is required.</p>
   </section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='js/public/team.js') }}"></script>
 {% endblock %}

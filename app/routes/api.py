@@ -116,3 +116,7 @@ def set_team():
 @api.get("/team")
 def get_team():
     return {"current": session.get(TEAM_KEY)}
+
+@api.get("/teams")
+def list_teams():
+    return jsonify([{"id": t.id, "name": t.name} for t in repo_teams.list_teams()])

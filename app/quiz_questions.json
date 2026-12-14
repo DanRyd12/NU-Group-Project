@@ -1,211 +1,211 @@
 [
   {
-    "question": "You get an email saying your Student Finance England payment has been suspended and you must confirm your bank details within 24 hours. What should you do?",
-    "context": "The email uses the SFE logo and links to a login page that looks official.",
+    "question": "It's late August and you've just got your university place. An email says your halls room will be given to someone else unless you pay a £250 deposit within 2 hours. What should you do?",
+    "context": "The email uses the university logo, but the sender's address ends in \"-accommodation-uk.com\" rather than the university's own domain.",
     "options": [
       {
-        "text": "Click the link and update your bank details straight away so your loan isn't delayed.",
-        "score": 0,
-        "feedback": "This is a classic phishing scam. The urgent deadline is designed to rush you, and entering your details on a fake page hands your login and bank information to criminals."
-      },
-      {
-        "text": "Reply to the email asking whether it is genuine.",
-        "score": 1,
-        "feedback": "You avoided the link, but replying confirms your address is active, and the scammer will simply tell you it is real."
-      },
-      {
-        "text": "Ignore the link, log in to your Student Finance account by typing the address yourself, and report the email.",
+        "text": "Check your offer in the official accommodation portal.",
         "score": 3,
-        "feedback": "Checking through the official website or app means you see your real account status. Reporting the email (e.g. to report@phishing.gov.uk) helps protect other students."
+        "feedback": "Going to the portal or phone number on the university's own website shows you the real state of your booking. Forward the email to report@phishing.gov.uk so others are protected too."
+      },
+      {
+        "text": "Pay the deposit using the link so you don't lose your room.",
+        "score": 0,
+        "feedback": "This is a phishing scam. The 2-hour deadline is there to stop you thinking, and the sender's domain isn't the university's. Money paid by bank transfer or on a fake page is very hard to get back."
+      },
+      {
+        "text": "Reply to the email and ask them to confirm it's genuine.",
+        "score": 1,
+        "feedback": "You didn't pay, which is good, but replying tells the scammer your address is live and they'll simply say it's real. Check through a contact you find yourself instead."
       }
     ]
   },
   {
-    "question": "Someone in a Freshers' group chat is selling cheap wristbands for a sold-out Freshers' event. What should you do?",
-    "context": "They want payment by bank transfer and say they will send the wristband afterwards.",
+    "question": "A week before term, you get a text saying your first Student Finance payment is on hold and you need to re-confirm your bank details using a link. What should you do?",
+    "context": "The text arrives from an unknown mobile number and the link is a shortened URL.",
     "options": [
       {
-        "text": "Ask to pay through PayPal Friends and Family to save on fees.",
-        "score": 1,
-        "feedback": "PayPal is better than a bank transfer, but Friends and Family payments have no buyer protection, so you are unlikely to get your money back if it's a scam."
-      },
-      {
-        "text": "Transfer the money quickly before someone else buys them.",
+        "text": "Open the link but only enter your bank sort code at first.",
         "score": 0,
-        "feedback": "Ticket scams are common in Freshers' Week. Bank transfers are very hard to recover, and pressure to act fast is a warning sign."
+        "feedback": "Any details entered on a fake page go straight to criminals, and a sort code is often used as a first step to get the rest. Student Finance won't text you a link asking for bank details."
       },
       {
-        "text": "Only buy through the Students' Union or the official resale platform.",
+        "text": "Log in to your Student Finance account by typing the address.",
         "score": 3,
-        "feedback": "Official channels guarantee the ticket is genuine and give you a route to a refund if something goes wrong."
+        "feedback": "Typing the address yourself, or using the official app, shows your real payment status. You can forward the scam text to 7726, free on most UK networks, to report it."
+      },
+      {
+        "text": "Ignore the text and wait to see if your payment arrives.",
+        "score": 1,
+        "feedback": "Ignoring it keeps you safe from this scam, but if there were a genuine problem you wouldn't know. Checking your account through the official site is the better habit."
       }
     ]
   },
   {
-    "question": "You've been given your university IT account. What password should you choose?",
-    "context": "This account gives access to your email, Moodle, the library and your grades.",
+    "question": "It's moving-in day and you're setting up your new university IT account. What's the best way to protect it?",
+    "context": "This account gives access to your email, the virtual learning environment, the library and your grades.",
     "options": [
       {
-        "text": "The same password you use for your social media, so it is easy to remember.",
+        "text": "Use a strong password that you already use somewhere else.",
         "score": 0,
-        "feedback": "If any site using that password is breached, attackers will try it on your university account too. Reusing passwords puts every account at risk."
+        "feedback": "If any site using that password is breached, attackers will try it on your university account too. Reused passwords are one of the most common ways accounts are taken over."
       },
       {
-        "text": "A long, unique passphrase stored in a password manager.",
-        "score": 3,
-        "feedback": "A unique passphrase (e.g. three random words) is hard to guess, and a password manager means you don't need to remember it or reuse it."
-      },
-      {
-        "text": "Your old password with the number changed at the end.",
+        "text": "Make a new password and write it on a note in your wallet.",
         "score": 1,
-        "feedback": "It is slightly different, but attackers routinely try small variations of leaked passwords, so this offers little extra protection."
+        "feedback": "A new, unique password is good, but a written note can be lost or seen by others. A password manager keeps it safe and lets you use a longer one."
+      },
+      {
+        "text": "Use a new passphrase in a password manager and set up MFA.",
+        "score": 3,
+        "feedback": "A unique passphrase (such as three random words) stored in a password manager, plus multi-factor authentication, makes your account very hard to break into even if the password leaks."
       }
     ]
   },
   {
-    "question": "Your phone keeps showing Microsoft Authenticator requests to approve a sign-in, but you aren't logging in to anything. What should you do?",
-    "context": "The requests arrive late at night, several in a row.",
+    "question": "At the Freshers' Fair, a poster offers free pizza if you scan a QR code. The page that opens asks you to sign in with your university account. What should you do?",
+    "context": "The poster has no society or Students' Union branding, and the sign-in page address isn't the university's.",
     "options": [
       {
-        "text": "Deny the requests, change your password immediately and contact the IT Service Desk.",
+        "text": "Close the page and tell the Students' Union about the poster.",
         "score": 3,
-        "feedback": "Unexpected prompts mean someone probably already has your password. Denying, changing it and telling IT stops the attack and lets them check your account."
+        "feedback": "QR codes can hide any web address, so they're often used to send people to fake login pages. Closing the page keeps your account safe, and reporting the poster helps protect other freshers."
       },
       {
-        "text": "Approve one so the notifications stop.",
+        "text": "Sign in, then change your password if anything seems wrong.",
         "score": 0,
-        "feedback": "This is called MFA fatigue. Approving even once lets the attacker into your account."
+        "feedback": "Once you sign in on a fake page, attackers have your details straight away and can use them before you notice. Never enter your university login on a page reached from an unknown QR code."
       },
       {
-        "text": "Deny them and ignore it if they stop.",
+        "text": "Scan it again later on your laptop rather than your phone.",
         "score": 1,
-        "feedback": "Denying is right, but the attacker still knows your password and may try again or use it elsewhere."
+        "feedback": "Changing device doesn't change where the code leads, so the page is just as risky. The warning signs are the missing branding and the unfamiliar address, not the device you use."
       }
     ]
   },
   {
-    "question": "You're working in the library and want to grab a coffee. What should you do with your laptop?",
-    "context": "You're logged in to your university account and your email is open.",
+    "question": "In your Freshers' group chat, someone is selling wristbands for a sold-out event. They say they have only 3 left and you must pay by bank transfer in the next 10 minutes. What should you do?",
+    "context": "You don't know the seller, and their profile was only created this week.",
     "options": [
       {
-        "text": "Lock the screen and ask a friend to keep an eye on it.",
-        "score": 1,
-        "feedback": "Locking the screen protects your accounts, but laptops are often stolen from libraries, and your friend may get distracted."
-      },
-      {
-        "text": "Leave it open; you'll only be five minutes.",
+        "text": "Transfer the money quickly before the other buyers get them.",
         "score": 0,
-        "feedback": "An unlocked, unattended laptop can be stolen or used to send emails, change passwords or access your files in seconds."
+        "feedback": "Ticket scams are common during Freshers' Week. Pressure to act in minutes is a classic scam tactic, and money sent by bank transfer is very hard to recover."
       },
       {
-        "text": "Take it with you, or lock it and secure it with a laptop lock.",
+        "text": "Ask to pay with PayPal Friends and Family to avoid the fees.",
+        "score": 1,
+        "feedback": "This is safer than a bank transfer, but Friends and Family payments have no buyer protection, so you're unlikely to get your money back if the wristband never arrives."
+      },
+      {
+        "text": "Only buy through the Students' Union or an official resale.",
         "score": 3,
-        "feedback": "Keeping the device with you (or physically secured and locked) protects both the hardware and the data on it."
+        "feedback": "Official sellers guarantee the ticket is real and give you a way to get a refund. A deadline of a few minutes is a strong sign that something isn't right."
       }
     ]
   },
   {
-    "question": "Your halls have two Wi-Fi networks available: \"eduroam\" and an open network called \"Halls_Free_WiFi\". Which should you use?",
-    "context": "You want to do online banking and log in to your university account.",
+    "question": "Your group project is due and you want a free AI chatbot to help summarise the team's shared document. What should you do first?",
+    "context": "The document includes your teammates' full names, student numbers and mobile numbers, along with the draft report.",
     "options": [
       {
-        "text": "Use \"Halls_Free_WiFi\" because it doesn't need a password.",
+        "text": "Paste in the whole document, as the chatbot works fastest.",
         "score": 0,
-        "feedback": "Open networks can be set up by anyone, including attackers who can watch or redirect your traffic."
+        "feedback": "Free AI tools may store what you paste and use it to train their models. Sharing your teammates' personal details without permission puts their privacy at risk and may break university rules."
       },
       {
-        "text": "Use \"Halls_Free_WiFi\" but only visit sites that show a padlock.",
-        "score": 1,
-        "feedback": "HTTPS helps, but a fake network can still redirect you to look-alike sites or capture other information."
-      },
-      {
-        "text": "Set up eduroam using your university's official instructions.",
+        "text": "Remove personal details and check the module's AI guidance.",
         "score": 3,
-        "feedback": "eduroam is encrypted and authenticated, so it is the secure option. Following the official set-up guide ensures you connect to the real network."
+        "feedback": "Taking out names, numbers and contact details protects your teammates, and checking your module's rules on AI use keeps your coursework within university policy."
+      },
+      {
+        "text": "Paste only the draft report but leave in your team's names.",
+        "score": 1,
+        "feedback": "This shares less, but names and student numbers are still personal data. Strip out anything that identifies people before using an AI tool, and check what your module allows."
       }
     ]
   },
   {
-    "question": "You find a cheap room advertised on social media for second semester. The landlord asks for a deposit before you view it. What should you do?",
-    "context": "They say they're overseas and will post the keys once paid.",
+    "question": "In October, someone calls saying they're from your bank's fraud team. They say your account is under attack and you must move your money to a \"safe account\" right now. What should you do?",
+    "context": "The caller knows your name and the last four digits of your card, and the number on screen matches your bank's.",
     "options": [
       {
-        "text": "Ask for a video tour before paying the deposit.",
-        "score": 1,
-        "feedback": "A video tour is a sensible check, but scammers can film any property. Paying before a proper viewing and contract is still risky."
-      },
-      {
-        "text": "Use your university's accommodation office or approved letting agents, and never pay before viewing and signing a contract.",
+        "text": "Hang up and call the number on the back of your bank card.",
         "score": 3,
-        "feedback": "Approved providers are checked, and in England deposits must be protected in a government-backed scheme. Never pay for a property you haven't seen."
+        "feedback": "Ringing the number on your card, ideally from another phone or after a few minutes, makes sure you reach the real bank. You can also call 159 to be put through to your bank safely."
       },
       {
-        "text": "Pay the deposit quickly, as cheap rooms go fast.",
+        "text": "Move your money now, as they already know your card details.",
         "score": 0,
-        "feedback": "A landlord who is \"overseas\", a low price and pressure to pay first are classic signs of a rental scam."
+        "feedback": "This is a \"safe account\" scam. Caller ID can be faked and personal details are easy to buy. Your bank will never ask you to move money to another account to protect it."
+      },
+      {
+        "text": "Ask them a security question that only your bank would know.",
+        "score": 1,
+        "feedback": "It's good to be suspicious, but scammers may already have a lot of your information and can bluff. The only safe check is to end the call and contact the bank yourself."
       }
     ]
   },
   {
-    "question": "A message on Instagram offers you £500 for \"just letting money pass through your bank account\". What should you do?",
-    "context": "They say it's a common way for students to earn extra cash.",
+    "question": "Money is getting tight by November. An Instagram account offers you £300 for letting £2,000 \"pass through\" your bank account for a day. What should you do?",
+    "context": "They say it's completely legal and lots of other students are already doing it.",
     "options": [
       {
-        "text": "Decline, block the account and report it.",
-        "score": 3,
-        "feedback": "This is a money mule recruitment scam. Reporting it helps stop others being targeted."
-      },
-      {
-        "text": "Agree, as it's only once and you need the money.",
+        "text": "Agree, but only if they send the money in smaller amounts.",
         "score": 0,
-        "feedback": "Money muling is a crime that can lead to prosecution, a closed bank account and difficulty getting loans or a phone contract for years."
+        "feedback": "This is money muling, and the amount doesn't change that. Moving criminals' money is a crime that can lead to a closed bank account, a damaged credit record and prosecution."
       },
       {
-        "text": "Ignore the message but don't report it.",
+        "text": "Turn it down and also report the account to Instagram.",
+        "score": 3,
+        "feedback": "Turning it down keeps you out of money laundering, and reporting the account helps stop other students being targeted. If money is tight, your university's student support team can help."
+      },
+      {
+        "text": "Say no, but keep the message in case you need cash later.",
         "score": 1,
-        "feedback": "Not taking part keeps you safe, but reporting it helps your bank, the platform and the police protect other students."
+        "feedback": "Saying no is right, but keeping the offer as a backup is risky. There's no safe or legal way to do this, so report it and talk to student support if you're struggling with money."
       }
     ]
   },
   {
-    "question": "Someone calls saying they're from the university IT Service Desk. They need your password to fix a problem with your account. What should you do?",
-    "context": "They know your name and student number.",
+    "question": "At 2am, your phone keeps showing requests to approve a sign-in to your university account. You're not trying to log in to anything. What should you do?",
+    "context": "The requests keep coming every few minutes and you just want them to stop so you can sleep.",
     "options": [
       {
-        "text": "Give them your password, as they already know your details.",
+        "text": "Approve one request so the notifications will finally stop.",
         "score": 0,
-        "feedback": "Real IT staff will never ask for your password. Knowing your name and student number is easy for scammers to find."
+        "feedback": "Approving a request lets the attacker straight into your account. Sending lots of requests until someone gives in, known as \"MFA fatigue\", is a common attack."
       },
       {
-        "text": "Refuse, hang up and call the IT Service Desk using the number on the university website.",
-        "score": 3,
-        "feedback": "Contacting IT through a number you've looked up yourself confirms whether there is a real problem, and lets them warn others about the scam."
-      },
-      {
-        "text": "Give them your MFA code instead of your password.",
+        "text": "Deny the requests and then turn off notifications for now.",
         "score": 1,
-        "feedback": "It feels safer, but MFA codes are just as valuable to attackers, especially if they already have your password."
+        "feedback": "Denying them is right, but the requests mean someone already has your password. Silencing them doesn't stop the attacker, so the password needs changing straight away."
+      },
+      {
+        "text": "Deny them, change your password and tell the IT Service Desk.",
+        "score": 3,
+        "feedback": "Unexpected requests mean your password has been stolen. Denying them, changing your password and reporting it to IT keeps the attacker out and helps the university protect others."
       }
     ]
   },
   {
-    "question": "You need Microsoft Office for an assignment. A course mate shares a link to a \"free cracked version\". What should you do?",
-    "context": "The download is from a file-sharing site.",
+    "question": "It's December and you're packing to go home. You get a voice note from a new number that sounds exactly like your mum, saying she's in trouble and needs £400 right now. What should you do?",
+    "context": "She says her phone is broken and asks you not to call her old number. Scammers can now copy voices using AI and a few seconds of audio from social media.",
     "options": [
       {
-        "text": "Download it but scan it with antivirus first.",
-        "score": 1,
-        "feedback": "Scanning helps, but malware in cracked software is often designed to avoid detection, and using it breaks the licence terms."
-      },
-      {
-        "text": "Download and install it; everyone does.",
+        "text": "Send the money quickly because it's definitely her voice.",
         "score": 0,
-        "feedback": "Cracked software is a common way to spread malware that can steal passwords and files or lock your device."
+        "feedback": "AI voice cloning means a familiar voice is no longer proof of who is speaking. The urgency and the request not to use her usual number are classic scam warning signs."
       },
       {
-        "text": "Use the free Microsoft 365 licence provided by your university.",
+        "text": "Call your mum on her usual number or a family member first.",
         "score": 3,
-        "feedback": "Most UK universities give students free, genuine Office through their university account, so there's no need to take the risk."
+        "feedback": "Contacting her through a number you already have is the quickest way to confirm the truth. Agreeing a family code word in advance can also help you spot fake calls."
+      },
+      {
+        "text": "Message the new number to ask a question only she'd know.",
+        "score": 1,
+        "feedback": "Testing them is better than paying, but answers can sometimes be guessed or found online. The safest check is to contact her on a number you already know."
       }
     ]
   }

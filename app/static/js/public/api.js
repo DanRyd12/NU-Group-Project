@@ -64,3 +64,15 @@ export function createApi(urls) {
         reset: () => request("POST", urls.reset),
     };
 }
+
+// urls: { teams, team, setTeam }, which the page supplies from url_for().
+export function createTeamApi(urls) {
+    return {
+        // -> [{ id, name }]
+        getTeams: () => request("GET", urls.teams),
+        // -> { current: team_id or null }
+        getTeam: () => request("GET", urls.team),
+        // -> { team_id }. 400 bad id, 404 unknown team.
+        setTeam: (teamId) => request("POST", urls.setTeam, { team_id: teamId }),
+    };
+}
