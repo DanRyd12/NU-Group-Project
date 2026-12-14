@@ -50,11 +50,9 @@ def reg_command(app):
 
     @app.cli.command("init-dev-user")
     def seed_dev_user():
-        if not app.config.get("DEBUG"): # If it's not debug then it's prodcution
-            return
-
         try:
             register_admin("devAdmin", "DevOnlyChangeMe123!!") # This is only for testing
+            click.echo("Created Admin")
         except ValueError as e:
             click.echo(f"Skipped: {e}")
             return
