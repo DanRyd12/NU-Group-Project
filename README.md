@@ -10,6 +10,7 @@ python3.13 -m venv .venv
 source .venv\Scripts\activate    # Linux: .venv/bin/activate 
 pip install -e ".[dev]"          # If you're getting errors it could be down to pip not being in your PATH.
 flask --app wsgi init-db-data    # This will set up the database by using the seeder
+flask --app wsgi init-dev-user
 flask --app wsgi run --debug
 ```
 
